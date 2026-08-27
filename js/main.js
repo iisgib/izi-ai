@@ -27,16 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Mobile nav ---------- */
   const burger = document.getElementById('burgerBtn');
   const mobileNav = document.getElementById('mobileNav');
-  burger.addEventListener('click', () => {
-    const open = mobileNav.classList.toggle('open');
-    burger.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
-  });
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mobileNav.classList.remove('open');
-    burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', false);
-  }));
+  if (burger && mobileNav) {
+    burger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', false);
+    }));
+  }
 
   /* ---------- Custom cursor ---------- */
   const cursor = document.getElementById('cursorDot');
@@ -112,50 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Waitlist form -> Telegram relay ---------- */
-  const TELEGRAM_RELAY_URL = 'https://izi-ai-waitlist.iisgib.workers.dev';
-  const form = document.getElementById('waitlistForm');
-  const toast = document.getElementById('toast');
-  let toastTimer;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-  }
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = form.name.value.trim();
-    const phone = form.phone.value.trim();
-    const format = form.format.value;
-    const lang = window.__iziLang || 'ru';
-    if (!name || !phone) {
-      showToast(i18nGet(lang, 'toast.error'));
-      return;
-    }
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalLabel = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = i18nGet(lang, 'toast.sending');
-    try {
-      const res = await fetch(TELEGRAM_RELAY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, format, lang }),
-      });
-      if (!res.ok) throw new Error('relay error');
-      showToast(i18nGet(lang, 'toast.success'));
-      form.reset();
-    } catch (err) {
-      showToast(i18nGet(lang, 'toast.sendError'));
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
-    }
-  });
-
   /* ---------- Hero network canvas ---------- */
   const canvas = document.getElementById('networkCanvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let w, h, nodes;
   const NODE_COUNT = 46;

@@ -48,7 +48,7 @@
       <h1>Операторское мастерство встречается с искусственным интеллектом</h1>
       <p>Академия IZI AI обучает создавать премиальные рекламные видео с помощью AI-инструментов — на опыте, проверенном на международных кампаниях и локальном рынке Узбекистана.</p>
       <div class="hero-cta">
-        <a href="index.html#courses" class="btn btn-primary btn-large magnetic">Записаться на курс</a>
+        <a href="#courses" class="btn btn-primary btn-large magnetic">Записаться на курс</a>
         <a href="https://iisgib.github.io/octa/octa-brand-pitch.html" target="_blank" rel="noopener" class="btn btn-ghost btn-large magnetic">Сотрудничество</a>
       </div>
     </div>
@@ -130,19 +130,70 @@
     </div>
   </section>
 
+  <!-- ================= COURSES / OFFERINGS ================= -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <p class="section-kicker">Обучение</p>
+      <h2 class="section-title">Курсы уже в разработке</h2>
+      <p class="section-sub">Онлайн и офлайн форматы для тех, кто хочет создавать премиальные AI-видео для брендов и зарабатывать на этом. Стоимость и точные даты старта объявим здесь и в Instagram.</p>
+
+      <div class="course-grid">
+        <article class="course-card" data-tilt>
+          <span class="badge-soon">Скоро</span>
+          <h3>Онлайн-курс</h3>
+          <p>Изучайте AI-инструменты для видео из любой точки мира: практические модули, разбор реальных кейсов брендов, обратная связь от менторов.</p>
+          <ul class="course-list">
+            <li>Гибкий график обучения</li>
+            <li>Разбор реальных проектов</li>
+            <li>Обратная связь от Iskandar и Mirolim</li>
+          </ul>
+        </article>
+
+        <article class="course-card" data-tilt>
+          <span class="badge-soon">Скоро</span>
+          <h3>Офлайн-курс в Ташкенте</h3>
+          <p>Живые занятия в Ташкенте: студийные съёмки, работа с оборудованием и полный AI-пайплайн — от идеи до готового ролика для бренда.</p>
+          <ul class="course-list">
+            <li>Занятия вживую с командой IZI AI</li>
+            <li>Съёмочная практика</li>
+            <li>Поддержка в первых заказах</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="waitlist" id="waitlist">
+        <div class="waitlist-copy">
+          <h3>Оставьте заявку — сообщим о старте первыми</h3>
+          <p>Заполните форму, и мы свяжемся с вами в WhatsApp, как только откроется набор.</p>
+        </div>
+        <form class="waitlist-form" id="waitlistForm">
+          <input type="text" name="name" required placeholder="Имя">
+          <input type="tel" name="phone" required placeholder="Телефон">
+          <select name="format">
+            <option value="Онлайн">Онлайн-курс</option>
+            <option value="Офлайн">Офлайн-курс (Ташкент)</option>
+          </select>
+          <button type="submit" class="btn btn-primary magnetic">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CLOSING ================= -->
   <section class="closing">
     <div class="container">
       <h2>Готовы сотрудничать или начать обучение?</h2>
       <p>Пишите или звоните — ответим в Instagram или WhatsApp, расскажем подробнее о курсах и партнёрстве.</p>
       <div class="hero-cta">
-        <a href="index.html#courses" class="btn btn-primary btn-large magnetic">Записаться на курс</a>
+        <a href="#courses" class="btn btn-primary btn-large magnetic">Записаться на курс</a>
         <a href="https://wa.me/998990300505" target="_blank" rel="noopener" class="btn btn-ghost btn-large magnetic">Написать в WhatsApp</a>
       </div>
     </div>
   </section>
 
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
@@ -157,14 +208,70 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.querySelectorAll('.magnetic').forEach(btn => {
-    btn.addEventListener('mousemove', e => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
+
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if (!isTouch) {
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Waitlist form -> Telegram relay ---------- */
+  const TELEGRAM_RELAY_URL = 'https://izi-ai-waitlist.iisgib.workers.dev';
+  const form = document.getElementById('waitlistForm');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const format = form.format.value;
+    if (!name || !phone) {
+      showToast('Заполните имя и телефон.');
+      return;
+    }
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправка...';
+    try {
+      const res = await fetch(TELEGRAM_RELAY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, format, lang: 'ru' }),
+      });
+      if (!res.ok) throw new Error('relay error');
+      showToast('Отправлено успешно!');
+      form.reset();
+    } catch (err) {
+      showToast('Не удалось отправить. Попробуйте ещё раз или напишите в WhatsApp.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
   });
 </script>
 </body>
