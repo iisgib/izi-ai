@@ -8,6 +8,7 @@ const I18N = {
       sub:"Первая в Узбекистане школа, где кинопроизводство встречается с AI-инструментами. Мы учим создавать премиальные рекламные видео для брендов — и зарабатывать на этом.",
       ctaPrimary:"Записаться в лист ожидания",
       ctaSecondary:"Узнать больше",
+      ctaAcademy:"Об академии",
       scroll:"Листайте вниз"
     },
     brands: { kicker:"С кем мы работали" },
@@ -54,6 +55,7 @@ const I18N = {
       sub:"O'zbekistondagi birinchi maktab — bu yerda kino ishlab chiqarish AI vositalari bilan uyg'unlashadi. Biz brendlar uchun premium reklama videolarini yaratishni va bundan daromad qilishni o'rgatamiz.",
       ctaPrimary:"Kutish ro'yxatiga yozilish",
       ctaSecondary:"Batafsil ma'lumot",
+      ctaAcademy:"Akademiya haqida",
       scroll:"Pastga aylantiring"
     },
     brands: { kicker:"Biz kim bilan ishlaganmiz" },

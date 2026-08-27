@@ -210,6 +210,8 @@ button{ font-family: inherit; cursor:pointer; }
   color: var(--charcoal-2);
 }
 .hero-cta{ margin-top: 40px; display:flex; gap:16px; flex-wrap:wrap; }
+.hero-links{ margin-top: 16px; display:flex; gap:14px; flex-wrap:wrap; }
+.hero-links .btn{ padding: 11px 22px; font-size:.86rem; }
 
 .scroll-hint{
   position:absolute; left:50%; bottom:36px; transform:translateX(-50%);
