@@ -1,2 +1,13 @@
 .DS_Store
 .claude/
+# Full-size portfolio source videos (only compressed previews in assets/portfolio/ are published)
+assets/Cars/
+assets/Construction/
+assets/Fashion/
+assets/Horeca/
+assets/Jewellery/
+assets/Music Video/
+assets/Parfum/
+assets/Series/
+assets/SkinCare/
+assets/Technology/

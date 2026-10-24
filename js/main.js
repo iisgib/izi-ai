@@ -114,6 +114,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- Portfolio previews ---------- */
+  const portfolioVideos = document.querySelectorAll('.portfolio-card video');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    const videoIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          const p = video.play();
+          if (p) p.catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    portfolioVideos.forEach(v => videoIO.observe(v));
+  }
+
   /* ---------- Hero network canvas ---------- */
   const canvas = document.getElementById('networkCanvas');
   if (!canvas) return;
