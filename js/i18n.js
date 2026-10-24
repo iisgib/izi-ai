@@ -1,5 +1,15 @@
+const WA_NUMBER = '37129341655';
+
 const I18N = {
   ru: {
+    meta: { title:"IZI AI — коммерческие AI-видео, снятые взглядом режиссёра" },
+    common: {
+      back:"← На главную",
+      collab:"Сотрудничество",
+      phoneLabel:"Телефон · Ташкент",
+      write:"Написать",
+      callAria:"Позвонить"
+    },
     hero: {
       title1:"Коммерческие AI-видео.",
       title2:"Снято <em class=\"accent\">взглядом режиссёра</em>.",
@@ -15,6 +25,8 @@ const I18N = {
     portfolio: {
       kicker:"Портфолио",
       title:"Работы по индустриям",
+      open:"Смотреть работы",
+      close:"Закрыть",
       horeca:"HoReCa", jewellery:"Ювелирные изделия", cars:"Авто", construction:"Строительство", fashion:"Мода",
       series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии"
     },
@@ -26,6 +38,14 @@ const I18N = {
   },
 
   uz: {
+    meta: { title:"IZI AI — rejissyor nigohi bilan suratga olingan tijorat AI-videolari" },
+    common: {
+      back:"← Bosh sahifa",
+      collab:"Hamkorlik",
+      phoneLabel:"Telefon · Toshkent",
+      write:"Yozish",
+      callAria:"Qo'ng'iroq qilish"
+    },
     hero: {
       title1:"Tijorat AI-videolari.",
       title2:"<em class=\"accent\">Rejissyor nigohi</em> bilan suratga olingan.",
@@ -41,6 +61,8 @@ const I18N = {
     portfolio: {
       kicker:"Portfolio",
       title:"Sohalar bo'yicha ishlar",
+      open:"Ishlarni ko'rish",
+      close:"Yopish",
       horeca:"HoReCa", jewellery:"Zargarlik buyumlari", cars:"Avtomobillar", construction:"Qurilish", fashion:"Moda",
       series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya"
     },
@@ -52,6 +74,14 @@ const I18N = {
   },
 
   en: {
+    meta: { title:"IZI AI — commercial AI videos shot through a director's eye" },
+    common: {
+      back:"← Home",
+      collab:"Collaboration",
+      phoneLabel:"Phone · Tashkent",
+      write:"Message",
+      callAria:"Call us"
+    },
     hero: {
       title1:"Commercial AI videos.",
       title2:"Shot through a <em class=\"accent\">director's eye</em>.",
@@ -67,6 +97,8 @@ const I18N = {
     portfolio: {
       kicker:"Portfolio",
       title:"Work by industry",
+      open:"View work",
+      close:"Close",
       horeca:"HoReCa", jewellery:"Jewellery", cars:"Cars", construction:"Construction", fashion:"Fashion",
       series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology"
     },
@@ -91,15 +123,44 @@ function applyLanguage(lang){
     if(value !== undefined) el.innerHTML = value;
   });
 
+  document.querySelectorAll('[data-i18n-list]').forEach(el => {
+    const items = i18nGet(lang, el.getAttribute('data-i18n-list'));
+    if(Array.isArray(items)) el.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+  });
+
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const value = i18nGet(lang, el.getAttribute('data-i18n-placeholder'));
     if(value !== undefined) el.setAttribute('placeholder', value);
   });
 
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const value = i18nGet(lang, el.getAttribute('data-i18n-aria'));
+    if(value !== undefined) el.setAttribute('aria-label', value);
+  });
+
+  document.querySelectorAll('[data-wa-key]').forEach(el => {
+    const text = i18nGet(lang, el.getAttribute('data-wa-key'));
+    el.setAttribute('href', `https://wa.me/${WA_NUMBER}` + (text ? `?text=${encodeURIComponent(text)}` : ''));
+  });
+
+  const titleKey = document.body.getAttribute('data-title-key');
+  const title = titleKey && i18nGet(lang, titleKey);
+  if(title) document.title = title;
+
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
   });
 
-  localStorage.setItem('izi-lang', lang);
+  try { localStorage.setItem('izi-lang', lang); } catch (e) {}
   window.__iziLang = lang;
+  document.dispatchEvent(new CustomEvent('izi:lang', { detail: lang }));
+}
+
+function initLanguage(){
+  let saved = null;
+  try { saved = localStorage.getItem('izi-lang'); } catch (e) {}
+  applyLanguage(saved || (navigator.language && navigator.language.toLowerCase().startsWith('uz') ? 'uz' : 'ru'));
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+  });
 }

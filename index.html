@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-title-key="meta.title">
 
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
@@ -32,10 +32,20 @@
   <!-- ================= HERO ================= -->
   <section class="hero hero--minimal">
     <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
+    <div class="hero-reel" aria-hidden="true">
+      <div class="reel-card reel-card--1" data-depth="1"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/cars.jpg"><source src="assets/portfolio/cars.mp4" type="video/mp4"></video></div>
+      <div class="reel-card reel-card--2" data-depth="2"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/fashion.jpg"><source src="assets/portfolio/fashion.mp4" type="video/mp4"></video></div>
+      <div class="reel-card reel-card--3" data-depth="3"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/parfum.jpg"><source src="assets/portfolio/parfum.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="viewfinder" id="viewfinder" aria-hidden="true">
+      <i class="vf-corner vf-tl"></i><i class="vf-corner vf-tr"></i><i class="vf-corner vf-bl"></i><i class="vf-corner vf-br"></i>
+      <span class="vf-rec"><b></b>REC</span>
+      <span class="vf-tc" id="vfTimecode">00:00:00:00</span>
+    </div>
     <div class="container hero-inner">
-      <h1 class="hero-title">
-        <span class="reveal" data-i18n="hero.title1">Коммерческие AI-видео.</span>
-        <span class="reveal" data-i18n="hero.title2">Снято <em class="accent">взглядом режиссёра</em>.</span>
+      <h1 class="hero-title reveal-lines">
+        <span data-i18n="hero.title1">Коммерческие AI-видео.</span>
+        <span data-i18n="hero.title2">Снято <em class="accent">взглядом режиссёра</em>.</span>
       </h1>
       <p class="hero-sub reveal" data-i18n="hero.sub">Мы создаём рекламные видео для брендов, соединяя режиссёрское видение и AI-инструменты — опыт международных съёмок и локальный рынок Узбекистана в одном проекте.</p>
     </div>
@@ -70,16 +80,16 @@
         <p class="section-kicker reveal" data-i18n="portfolio.kicker">Портфолио</p>
         <h3 class="portfolio-title reveal" data-i18n="portfolio.title">Работы по индустриям</h3>
         <div class="portfolio-grid">
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/horeca.jpg"><source src="assets/portfolio/horeca.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.horeca">HoReCa</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/jewellery.jpg"><source src="assets/portfolio/jewellery.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.jewellery">Ювелирные изделия</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/cars.jpg"><source src="assets/portfolio/cars.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.cars">Авто</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/construction.jpg"><source src="assets/portfolio/construction.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.construction">Строительство</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/fashion.jpg"><source src="assets/portfolio/fashion.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.fashion">Мода</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/series.jpg"><source src="assets/portfolio/series.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.series">Сериалы</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/music-video.jpg"><source src="assets/portfolio/music-video.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.music">Музыкальные клипы</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/parfum.jpg"><source src="assets/portfolio/parfum.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.parfum">Парфюмерия</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/skincare.jpg"><source src="assets/portfolio/skincare.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.skincare">Уход за кожей</figcaption></figure>
-          <figure class="portfolio-card reveal"><video muted loop playsinline preload="none" poster="assets/portfolio/technology.jpg"><source src="assets/portfolio/technology.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.technology">Технологии</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="horeca"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/horeca.jpg"><source src="assets/portfolio/horeca.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.horeca">HoReCa</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="jewellery"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/jewellery.jpg"><source src="assets/portfolio/jewellery.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.jewellery">Ювелирные изделия</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="cars"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/cars.jpg"><source src="assets/portfolio/cars.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.cars">Авто</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="construction"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/construction.jpg"><source src="assets/portfolio/construction.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.construction">Строительство</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="fashion"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/fashion.jpg"><source src="assets/portfolio/fashion.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.fashion">Мода</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="series"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/series.jpg"><source src="assets/portfolio/series.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.series">Сериалы</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="music-video"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/music-video.jpg"><source src="assets/portfolio/music-video.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.music">Музыкальные клипы</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="parfum"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/parfum.jpg"><source src="assets/portfolio/parfum.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.parfum">Парфюмерия</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="skincare"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/skincare.jpg"><source src="assets/portfolio/skincare.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.skincare">Уход за кожей</figcaption></figure>
+          <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="technology"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/technology.jpg"><source src="assets/portfolio/technology.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.technology">Технологии</figcaption></figure>
         </div>
       </div>
 
@@ -108,7 +118,7 @@
         <span class="big-link-arrow" aria-hidden="true">→</span>
       </a>
       <a href="collaboration.html" class="big-link-card big-link-card--alt reveal magnetic">
-        <span class="big-link-title">Сотрудничество</span>
+        <span class="big-link-title" data-i18n="common.collab">Сотрудничество</span>
         <span class="big-link-desc" data-i18n="links.collabDesc">AI-продакшн для брендов: пакеты и цены</span>
         <span class="big-link-arrow" aria-hidden="true">→</span>
       </a>
@@ -124,21 +134,36 @@
       <img class="brand-logo-img brand-logo-img--light" src="assets/logo-lockup.png" alt="IZI AI">
     </a>
     <div class="footer-contact">
-      <a href="tel:+998990300505" class="magnetic">+998 99 030 05 05</a>
-      <a href="https://instagram.com/izi.ai.education" target="_blank" rel="noopener" class="magnetic">@izi.ai.education</a>
-      <a href="https://wa.me/998990300505" target="_blank" rel="noopener" class="magnetic">WhatsApp</a>
+      <a href="tel:+998701318048" class="magnetic">+998 70 131 80 48</a>
+      <a href="https://instagram.com/izi.creates" target="_blank" rel="noopener" class="magnetic">@izi.creates</a>
+      <a href="https://wa.me/37129341655" target="_blank" rel="noopener" class="magnetic">WhatsApp</a>
     </div>
     <p class="footer-copy">© <span id="year"></span> IZI AI</p>
   </div>
 </footer>
 
-<a href="tel:+998990300505" class="phone-fab" aria-label="Позвонить: +998 99 030 05 05">
+<a href="tel:+998701318048" class="phone-fab" aria-label="Позвонить" data-i18n-aria="common.callAria">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
   </svg>
 </a>
 
+<!-- ================= PORTFOLIO VIEWER ================= -->
+<div class="pf-modal" id="pfModal" role="dialog" aria-modal="true" aria-labelledby="pfTitle" hidden>
+  <div class="pf-backdrop" data-pf-close></div>
+  <div class="pf-dialog">
+    <div class="pf-head">
+      <h3 class="pf-title" id="pfTitle"></h3>
+      <span class="pf-counter" id="pfCounter"></span>
+      <button type="button" class="pf-close" id="pfClose" data-pf-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="pf-stage"><video id="pfPlayer" controls playsinline></video></div>
+    <div class="pf-thumbs" id="pfThumbs"></div>
+  </div>
+</div>
+
 <script src="js/i18n.js"></script>
+<script src="js/portfolio-data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

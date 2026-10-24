@@ -1,0 +1,191 @@
+// Generated from assets/portfolio/<industry>/ (compressed web versions of the portfolio videos)
+window.PORTFOLIO = {
+  "horeca": [
+    {
+      "src": "assets/portfolio/horeca/1.mp4",
+      "poster": "assets/portfolio/horeca/1.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/2.mp4",
+      "poster": "assets/portfolio/horeca/2.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/3.mp4",
+      "poster": "assets/portfolio/horeca/3.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/4.mp4",
+      "poster": "assets/portfolio/horeca/4.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/5.mp4",
+      "poster": "assets/portfolio/horeca/5.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/6.mp4",
+      "poster": "assets/portfolio/horeca/6.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/7.mp4",
+      "poster": "assets/portfolio/horeca/7.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/8.mp4",
+      "poster": "assets/portfolio/horeca/8.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/horeca/9.mp4",
+      "poster": "assets/portfolio/horeca/9.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/horeca/10.mp4",
+      "poster": "assets/portfolio/horeca/10.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/horeca/11.mp4",
+      "poster": "assets/portfolio/horeca/11.jpg",
+      "w": 540,
+      "h": 960
+    }
+  ],
+  "jewellery": [
+    {
+      "src": "assets/portfolio/jewellery/1.mp4",
+      "poster": "assets/portfolio/jewellery/1.jpg",
+      "w": 960,
+      "h": 716
+    }
+  ],
+  "cars": [
+    {
+      "src": "assets/portfolio/cars/1.mp4",
+      "poster": "assets/portfolio/cars/1.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/cars/2.mp4",
+      "poster": "assets/portfolio/cars/2.jpg",
+      "w": 960,
+      "h": 406
+    },
+    {
+      "src": "assets/portfolio/cars/3.mp4",
+      "poster": "assets/portfolio/cars/3.jpg",
+      "w": 960,
+      "h": 720
+    }
+  ],
+  "construction": [
+    {
+      "src": "assets/portfolio/construction/1.mp4",
+      "poster": "assets/portfolio/construction/1.jpg",
+      "w": 464,
+      "h": 848
+    }
+  ],
+  "fashion": [
+    {
+      "src": "assets/portfolio/fashion/1.mp4",
+      "poster": "assets/portfolio/fashion/1.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/fashion/2.mp4",
+      "poster": "assets/portfolio/fashion/2.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/fashion/3.mp4",
+      "poster": "assets/portfolio/fashion/3.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/fashion/4.mp4",
+      "poster": "assets/portfolio/fashion/4.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/fashion/5.mp4",
+      "poster": "assets/portfolio/fashion/5.jpg",
+      "w": 960,
+      "h": 768
+    }
+  ],
+  "series": [
+    {
+      "src": "assets/portfolio/series/1.mp4",
+      "poster": "assets/portfolio/series/1.jpg",
+      "w": 960,
+      "h": 768
+    }
+  ],
+  "music-video": [
+    {
+      "src": "assets/portfolio/music-video/1.mp4",
+      "poster": "assets/portfolio/music-video/1.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/music-video/2.mp4",
+      "poster": "assets/portfolio/music-video/2.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/music-video/3.mp4",
+      "poster": "assets/portfolio/music-video/3.jpg",
+      "w": 960,
+      "h": 720
+    }
+  ],
+  "parfum": [
+    {
+      "src": "assets/portfolio/parfum/1.mp4",
+      "poster": "assets/portfolio/parfum/1.jpg",
+      "w": 960,
+      "h": 720
+    }
+  ],
+  "skincare": [
+    {
+      "src": "assets/portfolio/skincare/1.mp4",
+      "poster": "assets/portfolio/skincare/1.jpg",
+      "w": 960,
+      "h": 720
+    }
+  ],
+  "technology": [
+    {
+      "src": "assets/portfolio/technology/1.mp4",
+      "poster": "assets/portfolio/technology/1.jpg",
+      "w": 960,
+      "h": 720
+    }
+  ]
+};

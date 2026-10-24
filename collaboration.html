@@ -12,9 +12,8 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
   .pitch-header{ padding: 26px 0; }
-  .pitch-header .header-inner{ padding: 0; }
-  .back-link{ font-size:.88rem; font-weight:600; display:flex; align-items:center; gap:8px; }
-  .back-link:hover{ color: var(--fuchsia); }
+  .pitch-header .header-inner{ padding: 0 28px; }
+  @media (max-width: 560px){ .pitch-header .header-inner{ padding: 0 20px; } }
   .pitch-hero{ padding: 40px 0 60px; }
   .pitch-hero .eyebrow{ margin-bottom:18px; }
   .pitch-hero h1{ font-size: clamp(2.1rem, 5vw, 3.6rem); line-height:1.1; max-width:820px; }
@@ -33,7 +32,7 @@
   .benefit-icon{ font-size:1.8rem; }
   .benefit-card h3{ font-size:1.15rem; margin-top:14px; }
   .benefit-card p{ margin-top:10px; color: var(--charcoal-2); font-size:.92rem; line-height:1.6; }
-  .benefit-note{ margin-top:12px; font-size:.8rem; font-weight:700; color: var(--fuchsia); }
+  .benefit-card .benefit-note{ margin-top:12px; font-size:.8rem; font-weight:700; color: var(--fuchsia); }
 
   .process{ padding: 90px 0; }
   .process-grid{ margin-top:50px; display:grid; grid-template-columns: repeat(4, 1fr); gap:24px; }
@@ -82,14 +81,21 @@
   }
 </style>
 </head>
-<body>
+<body data-title-key="collab.meta.title">
 
 <header class="site-header pitch-header" style="position:relative; background:transparent; backdrop-filter:none; border-bottom:none;">
   <div class="container header-inner">
     <a href="index.html" class="brand">
       <img class="brand-logo-img" style="height:34px;" src="assets/logo-lockup.png" alt="IZI AI">
     </a>
-    <a href="index.html" class="back-link">← На главную</a>
+    <div class="header-right">
+      <a href="index.html" class="back-link" data-i18n="common.back">← На главную</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -98,12 +104,12 @@
   <!-- ================= HERO ================= -->
   <section class="hero pitch-hero">
     <div class="container hero-inner">
-      <p class="eyebrow">AI-ПРОДАКШН · ТАШКЕНТ</p>
-      <h1>AI-контент, который продаёт</h1>
-      <p>Рекламные ролики, баннеры и кампании для вашего бренда — без съёмочных дней, без аренды оборудования, без ожидания. Продакшн полного цикла на AI-инструментах и операторском опыте команды IZI AI.</p>
+      <p class="eyebrow" data-i18n="collab.hero.eyebrow">AI-ПРОДАКШН · ТАШКЕНТ</p>
+      <h1 data-i18n="collab.hero.title">AI-контент, который продаёт</h1>
+      <p data-i18n="collab.hero.text">Рекламные ролики, баннеры и кампании для вашего бренда — без съёмочных дней, без аренды оборудования, без ожидания. Продакшн полного цикла на AI-инструментах и операторском опыте команды IZI AI.</p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary btn-large magnetic">Оставить заявку</a>
-        <a href="academy.html" class="btn btn-ghost btn-large magnetic">Об академии</a>
+        <a href="#contact" class="btn btn-primary btn-large magnetic" data-i18n="collab.hero.cta">Оставить заявку</a>
+        <a href="academy.html" class="btn btn-ghost btn-large magnetic" data-i18n="links.academyTitle">Об академии</a>
       </div>
     </div>
   </section>
@@ -113,16 +119,16 @@
     <div class="container">
       <div class="about-stats stats-row">
         <div class="stat">
-          <span class="stat-num">48–72 ч</span>
-          <span class="stat-label">среднее время производства</span>
+          <span class="stat-num" data-i18n="collab.stats.n1">48–72 ч</span>
+          <span class="stat-label" data-i18n="collab.stats.l1">среднее время производства</span>
         </div>
         <div class="stat">
-          <span class="stat-num">–80%</span>
-          <span class="stat-label">экономия бюджета vs традиционная съёмка</span>
+          <span class="stat-num" data-i18n="collab.stats.n2">–80%</span>
+          <span class="stat-label" data-i18n="collab.stats.l2">экономия бюджета vs традиционная съёмка</span>
         </div>
         <div class="stat">
-          <span class="stat-num">5×</span>
-          <span class="stat-label">больше контента за тот же бюджет</span>
+          <span class="stat-num" data-i18n="collab.stats.n3">5×</span>
+          <span class="stat-label" data-i18n="collab.stats.l3">больше контента за тот же бюджет</span>
         </div>
       </div>
     </div>
@@ -131,46 +137,46 @@
   <!-- ================= BENEFITS ================= -->
   <section class="benefits">
     <div class="container">
-      <p class="section-kicker">Почему AI-продакшн</p>
-      <h2 class="section-title">Всё, что нужно бренду — без лишнего</h2>
-      <p class="section-sub">Рекламный контент нового уровня: без съёмочных площадок, без аренды оборудования, без ожидания.</p>
+      <p class="section-kicker" data-i18n="collab.benefits.kicker">Почему AI-продакшн</p>
+      <h2 class="section-title" data-i18n="collab.benefits.title">Всё, что нужно бренду — без лишнего</h2>
+      <p class="section-sub" data-i18n="collab.benefits.sub">Рекламный контент нового уровня: без съёмочных площадок, без аренды оборудования, без ожидания.</p>
 
       <div class="benefits-grid">
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">🎬</span>
-          <h3>Ноль съёмочных дней</h3>
-          <p>Не нужно готовить локацию, продукт, команду — всё создаётся в цифровом пространстве, идеально с первого раза.</p>
-          <p class="benefit-note">Экономия: $3,000–8,000 за ролик</p>
+          <h3 data-i18n="collab.benefits.b1.t">Ноль съёмочных дней</h3>
+          <p data-i18n="collab.benefits.b1.p">Не нужно готовить локацию, продукт, команду — всё создаётся в цифровом пространстве, идеально с первого раза.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b1.n">Экономия: $3,000–8,000 за ролик</p>
         </article>
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">⚡</span>
-          <h3>Скорость × 6</h3>
-          <p>Первый вариант — через 48–72 часа. Правки — в тот же день. Запускайте кампанию, пока конкуренты ищут режиссёра.</p>
-          <p class="benefit-note">В 6 раз быстрее традиционного продакшна</p>
+          <h3 data-i18n="collab.benefits.b2.t">Скорость × 6</h3>
+          <p data-i18n="collab.benefits.b2.p">Первый вариант — через 48–72 часа. Правки — в тот же день. Запускайте кампанию, пока конкуренты ищут режиссёра.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b2.n">В 6 раз быстрее традиционного продакшна</p>
         </article>
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">🌍</span>
-          <h3>Любая локация</h3>
-          <p>Горы, Дубай, Токио, космос — любая сцена без перелётов. Ваш продукт в любом окружении.</p>
-          <p class="benefit-note">Без ограничений по географии</p>
+          <h3 data-i18n="collab.benefits.b3.t">Любая локация</h3>
+          <p data-i18n="collab.benefits.b3.p">Горы, Дубай, Токио, космос — любая сцена без перелётов. Ваш продукт в любом окружении.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b3.n">Без ограничений по географии</p>
         </article>
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">🔄</span>
-          <h3>Все форматы</h3>
-          <p>Instagram, TikTok, YouTube, наружная реклама — все форматы без доплат. A/B тест пяти креативов за цену одного.</p>
-          <p class="benefit-note">До 5 адаптаций в пакете</p>
+          <h3 data-i18n="collab.benefits.b4.t">Все форматы</h3>
+          <p data-i18n="collab.benefits.b4.p">Instagram, TikTok, YouTube, наружная реклама — все форматы без доплат. A/B тест пяти креативов за цену одного.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b4.n">До 5 адаптаций в пакете</p>
         </article>
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">🎯</span>
-          <h3>Точно в аудиторию</h3>
-          <p>Разные визуалы для разных сегментов без пересъёмки. Персонализация без удорожания.</p>
-          <p class="benefit-note">Персонализация без затрат</p>
+          <h3 data-i18n="collab.benefits.b5.t">Точно в аудиторию</h3>
+          <p data-i18n="collab.benefits.b5.p">Разные визуалы для разных сегментов без пересъёмки. Персонализация без удорожания.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b5.n">Персонализация без затрат</p>
         </article>
         <article class="benefit-card" data-tilt>
           <span class="benefit-icon">📈</span>
-          <h3>Масштаб за дни</h3>
-          <p>Запускаете акцию? 10 новых роликов — за 5 дней. Сезонные кампании всегда вовремя и в бюджете.</p>
-          <p class="benefit-note">Контент-план на год под ключ</p>
+          <h3 data-i18n="collab.benefits.b6.t">Масштаб за дни</h3>
+          <p data-i18n="collab.benefits.b6.p">Запускаете акцию? 10 новых роликов — за 5 дней. Сезонные кампании всегда вовремя и в бюджете.</p>
+          <p class="benefit-note" data-i18n="collab.benefits.b6.n">Контент-план на год под ключ</p>
         </article>
       </div>
     </div>
@@ -179,34 +185,34 @@
   <!-- ================= PROCESS ================= -->
   <section class="process">
     <div class="container">
-      <p class="section-kicker">Процесс</p>
-      <h2 class="section-title">Четыре шага до готового контента</h2>
-      <p class="section-sub">Простой и прозрачный процесс — вы получаете результат без погружения в технические детали.</p>
+      <p class="section-kicker" data-i18n="collab.process.kicker">Процесс</p>
+      <h2 class="section-title" data-i18n="collab.process.title">Четыре шага до готового контента</h2>
+      <p class="section-sub" data-i18n="collab.process.sub">Простой и прозрачный процесс — вы получаете результат без погружения в технические детали.</p>
 
       <div class="process-grid">
         <div class="process-step">
           <span class="process-num">01</span>
-          <h3>Бриф и задача</h3>
-          <p>Описываете продукт, аудиторию, настроение. 30 минут звонка.</p>
-          <span class="process-day">День 1</span>
+          <h3 data-i18n="collab.process.s1.t">Бриф и задача</h3>
+          <p data-i18n="collab.process.s1.p">Описываете продукт, аудиторию, настроение. 30 минут звонка.</p>
+          <span class="process-day" data-i18n="collab.process.s1.d">День 1</span>
         </div>
         <div class="process-step">
           <span class="process-num">02</span>
-          <h3>Концепция</h3>
-          <p>Разрабатываем сценарии и визуальные концепции. Вы выбираете направление.</p>
-          <span class="process-day">День 1–2</span>
+          <h3 data-i18n="collab.process.s2.t">Концепция</h3>
+          <p data-i18n="collab.process.s2.p">Разрабатываем сценарии и визуальные концепции. Вы выбираете направление.</p>
+          <span class="process-day" data-i18n="collab.process.s2.d">День 1–2</span>
         </div>
         <div class="process-step">
           <span class="process-num">03</span>
-          <h3>Производство</h3>
-          <p>Генерация, монтаж, VFX, озвучка — полный цикл без вашего участия.</p>
-          <span class="process-day">День 2–5</span>
+          <h3 data-i18n="collab.process.s3.t">Производство</h3>
+          <p data-i18n="collab.process.s3.p">Генерация, монтаж, VFX, озвучка — полный цикл без вашего участия.</p>
+          <span class="process-day" data-i18n="collab.process.s3.d">День 2–5</span>
         </div>
         <div class="process-step">
           <span class="process-num">04</span>
-          <h3>Сдача и правки</h3>
-          <p>Получаете готовый контент во всех форматах. Правки — в тот же день.</p>
-          <span class="process-day">День 5–7</span>
+          <h3 data-i18n="collab.process.s4.t">Сдача и правки</h3>
+          <p data-i18n="collab.process.s4.p">Получаете готовый контент во всех форматах. Правки — в тот же день.</p>
+          <span class="process-day" data-i18n="collab.process.s4.d">День 5–7</span>
         </div>
       </div>
     </div>
@@ -215,57 +221,34 @@
   <!-- ================= PRICING ================= -->
   <section class="pricing">
     <div class="container">
-      <p class="section-kicker">Пакеты</p>
-      <h2 class="section-title">Выберите свой формат</h2>
-      <p class="section-sub">Три пакета для разных задач и масштабов. Каждый включает все необходимые форматы и правки.</p>
+      <p class="section-kicker" data-i18n="collab.pricing.kicker">Пакеты</p>
+      <h2 class="section-title" data-i18n="collab.pricing.title">Выберите свой формат</h2>
+      <p class="section-sub" data-i18n="collab.pricing.sub">Три пакета для разных задач и масштабов. Каждый включает все необходимые форматы и правки.</p>
 
       <div class="pricing-grid">
         <article class="price-card">
-          <p class="price-kicker">Для старта</p>
+          <p class="price-kicker" data-i18n="collab.pricing.starter.kicker">Для старта</p>
           <p class="price-name">Starter</p>
-          <p class="price-amount">$600<span> / в месяц</span></p>
-          <ul class="price-list">
-            <li>3 рекламных ролика (15–30 сек)</li>
-            <li>5 баннеров или каруселей</li>
-            <li>До 2 правок на единицу</li>
-            <li>Форматы для Stories и лент</li>
-            <li>Срок: 5–7 рабочих дней</li>
-          </ul>
-          <a href="https://wa.me/998990300505?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20Starter." target="_blank" rel="noopener" class="btn btn-ghost magnetic">Обсудить Starter</a>
+          <p class="price-amount">$600<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
+          <ul class="price-list" data-i18n-list="collab.pricing.starter.items"></ul>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.starter" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.starter.cta">Обсудить Starter</a>
         </article>
 
         <article class="price-card price-card--featured">
-          <span class="price-badge">Популярный</span>
-          <p class="price-kicker">Полный контент-план</p>
+          <span class="price-badge" data-i18n="collab.pricing.popular">Популярный</span>
+          <p class="price-kicker" data-i18n="collab.pricing.pro.kicker">Полный контент-план</p>
           <p class="price-name">Pro</p>
-          <p class="price-amount">$1,400<span> / в месяц</span></p>
-          <ul class="price-list">
-            <li>5 рекламных роликов (15–45 сек)</li>
-            <li>10 баннеров / каруселей</li>
-            <li>1 имиджевый ролик (60 сек)</li>
-            <li>До 3 правок на единицу</li>
-            <li>VFX и анимации включены</li>
-            <li>Все форматы: Stories, лента, YouTube</li>
-            <li>Контент-план на месяц</li>
-            <li>Срок: 7–10 рабочих дней</li>
-          </ul>
-          <a href="https://wa.me/998990300505?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20Pro." target="_blank" rel="noopener" class="btn btn-primary magnetic">Обсудить Pro</a>
+          <p class="price-amount">$1,400<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
+          <ul class="price-list" data-i18n-list="collab.pricing.pro.items"></ul>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.pro" target="_blank" rel="noopener" class="btn btn-primary magnetic" data-i18n="collab.pricing.pro.cta">Обсудить Pro</a>
         </article>
 
         <article class="price-card">
-          <p class="price-kicker">Для топ-брендов</p>
+          <p class="price-kicker" data-i18n="collab.pricing.partner.kicker">Для топ-брендов</p>
           <p class="price-name">Brand Partner</p>
-          <p class="price-amount">$2,800<span> / в месяц</span></p>
-          <ul class="price-list">
-            <li>10 рекламных роликов</li>
-            <li>20 баннеров / каруселей</li>
-            <li>Видео для наружной рекламы</li>
-            <li>Безлимитные правки</li>
-            <li>Приоритет: готово за 48–72 ч</li>
-            <li>Персональный менеджер</li>
-            <li>Контент-стратегия в подарок</li>
-          </ul>
-          <a href="https://wa.me/998990300505?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20Brand%20Partner." target="_blank" rel="noopener" class="btn btn-ghost magnetic">Обсудить Brand Partner</a>
+          <p class="price-amount">$2,800<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
+          <ul class="price-list" data-i18n-list="collab.pricing.partner.items"></ul>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.partner" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.partner.cta">Обсудить Brand Partner</a>
         </article>
       </div>
     </div>
@@ -274,20 +257,20 @@
   <!-- ================= CONTACT ================= -->
   <section class="closing" id="contact">
     <div class="container">
-      <h2>Готовы создавать контент нового уровня?</h2>
-      <p>Оставьте заявку — мы подготовим демо-ролик специально для вашего бренда. Бесплатно, без обязательств.</p>
+      <h2 data-i18n="collab.contact.title">Готовы создавать контент нового уровня?</h2>
+      <p data-i18n="collab.contact.text">Оставьте заявку — мы подготовим демо-ролик специально для вашего бренда. Бесплатно, без обязательств.</p>
       <div class="contact-cards contact-cards--centered">
-        <a class="contact-card magnetic" href="tel:+998990300505">
-          <span class="contact-label">Телефон</span>
-          <span class="contact-value">+998 99 030 05 05</span>
+        <a class="contact-card magnetic" href="tel:+998701318048">
+          <span class="contact-label" data-i18n="common.phoneLabel">Телефон · Ташкент</span>
+          <span class="contact-value">+998 70 131 80 48</span>
         </a>
-        <a class="contact-card magnetic" href="https://instagram.com/izi.ai.education" target="_blank" rel="noopener">
+        <a class="contact-card magnetic" href="https://instagram.com/izi.creates" target="_blank" rel="noopener">
           <span class="contact-label">Instagram</span>
-          <span class="contact-value">@izi.ai.education</span>
+          <span class="contact-value">@izi.creates</span>
         </a>
-        <a class="contact-card magnetic" href="https://wa.me/998990300505" target="_blank" rel="noopener">
+        <a class="contact-card magnetic" href="https://wa.me/37129341655" target="_blank" rel="noopener">
           <span class="contact-label">WhatsApp</span>
-          <span class="contact-value">Написать</span>
+          <span class="contact-value">+371 29 341 655</span>
         </a>
       </div>
     </div>
@@ -295,7 +278,7 @@
 
 </main>
 
-<a href="tel:+998990300505" class="phone-fab" aria-label="Позвонить: +998 99 030 05 05">
+<a href="tel:+998701318048" class="phone-fab" aria-label="Позвонить" data-i18n-aria="common.callAria">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M6.6 10.8c1.3 2.6 3.4 4.7 6 6l2-2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
   </svg>
@@ -307,13 +290,16 @@
     <a href="index.html" class="brand brand-footer">
       <img class="brand-logo-img brand-logo-img--light" src="assets/logo-lockup.png" alt="IZI AI">
     </a>
-    <p class="footer-note">Ташкент, Узбекистан — AI-продакшн для брендов.</p>
+    <p class="footer-note" data-i18n="collab.footer">Ташкент, Узбекистан — AI-продакшн для брендов.</p>
     <p class="footer-copy">© <span id="year"></span> IZI AI</p>
   </div>
 </footer>
 
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+  initLanguage();
 
   const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
