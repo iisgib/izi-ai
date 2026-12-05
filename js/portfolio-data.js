@@ -232,6 +232,12 @@ window.PORTFOLIO = {
       "poster": "assets/portfolio/skincare/1.jpg",
       "w": 960,
       "h": 720
+    },
+    {
+      "src": "assets/portfolio/skincare/2.mp4",
+      "poster": "assets/portfolio/skincare/2.jpg",
+      "w": 540,
+      "h": 960
     }
   ],
   "technology": [
