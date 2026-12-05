@@ -74,6 +74,36 @@ window.PORTFOLIO = {
       "poster": "assets/portfolio/jewellery/1.jpg",
       "w": 960,
       "h": 716
+    },
+    {
+      "src": "assets/portfolio/jewellery/2.mp4",
+      "poster": "assets/portfolio/jewellery/2.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/jewellery/3.mp4",
+      "poster": "assets/portfolio/jewellery/3.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/jewellery/4.mp4",
+      "poster": "assets/portfolio/jewellery/4.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/jewellery/5.mp4",
+      "poster": "assets/portfolio/jewellery/5.jpg",
+      "w": 540,
+      "h": 960
+    },
+    {
+      "src": "assets/portfolio/jewellery/6.mp4",
+      "poster": "assets/portfolio/jewellery/6.jpg",
+      "w": 960,
+      "h": 540
     }
   ],
   "cars": [
@@ -142,6 +172,12 @@ window.PORTFOLIO = {
       "poster": "assets/portfolio/series/1.jpg",
       "w": 960,
       "h": 768
+    },
+    {
+      "src": "assets/portfolio/series/2.mp4",
+      "poster": "assets/portfolio/series/2.jpg",
+      "w": 960,
+      "h": 720
     }
   ],
   "music-video": [
@@ -155,13 +191,31 @@ window.PORTFOLIO = {
       "src": "assets/portfolio/music-video/2.mp4",
       "poster": "assets/portfolio/music-video/2.jpg",
       "w": 960,
-      "h": 540
+      "h": 720
     },
     {
       "src": "assets/portfolio/music-video/3.mp4",
       "poster": "assets/portfolio/music-video/3.jpg",
       "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/music-video/4.mp4",
+      "poster": "assets/portfolio/music-video/4.jpg",
+      "w": 960,
       "h": 720
+    },
+    {
+      "src": "assets/portfolio/music-video/5.mp4",
+      "poster": "assets/portfolio/music-video/5.jpg",
+      "w": 960,
+      "h": 720
+    },
+    {
+      "src": "assets/portfolio/music-video/6.mp4",
+      "poster": "assets/portfolio/music-video/6.jpg",
+      "w": 540,
+      "h": 960
     }
   ],
   "parfum": [

@@ -17,10 +17,9 @@ const I18N = {
       scroll:"Листайте вниз"
     },
     team: {
-      kicker:"Команда",
-      title:"Люди, которые это делают",
-      iskandar:{ tag:"Основатель IZI AI", role:"AI-специалист &amp; DoP", bio:"AI-специалист и режиссёр операторской постановки (DoP). Строит практику на международных, преимущественно европейских брендах. Знания и опыт получил в Европе, где на стыке классического кинопроизводства и AI-инструментов сформировал собственный подход к созданию премиальных рекламных видео." },
-      mirolim:{ role:"Marketing &amp; Sales, основатель Octa Creative Agency", bio:"Маркетинг- и sales-специалист, основатель креативного агентства Octa Creative Agency. Опыт и знания в области маркетинга получил в Европе, а практику строит на узбекистанских брендах. Отвечает за продвижение, продажи и полное сопровождение студентов на протяжении всего курса — от первого урока до первого коммерческого проекта." }
+      kicker:"Основатель",
+      title:"Кто стоит за IZI AI",
+      iskandar:{ tag:"Основатель IZI AI", role:"AI-специалист &amp; DoP", bio:"AI-специалист и режиссёр операторской постановки (DoP). Строит практику на международных, преимущественно европейских брендах. Знания и опыт получил в Европе, где на стыке классического кинопроизводства и AI-инструментов сформировал собственный подход к созданию премиальных рекламных видео." }
     },
     portfolio: {
       kicker:"Портфолио",
@@ -53,10 +52,9 @@ const I18N = {
       scroll:"Pastga aylantiring"
     },
     team: {
-      kicker:"Jamoa",
-      title:"Buni amalga oshiradigan odamlar",
-      iskandar:{ tag:"IZI AI asoschisi", role:"AI-mutaxassis &amp; DoP", bio:"AI-mutaxassis va operator-rejissyor (DoP). Amaliyotini xalqaro, asosan yevropalik brendlar asosida quradi. Bilim va tajribasini Yevropada orttirgan, u yerda klassik video ishlab chiqarish va AI vositalarini uyg'unlashtirib, premium reklama videolarini yaratish bo'yicha o'z uslubini shakllantirgan." },
-      mirolim:{ role:"Marketing &amp; Sotuvlar, Octa Creative Agency asoschisi", bio:"Marketing va sotuvlar bo'yicha mutaxassis, Octa Creative Agency ijodiy agentligi asoschisi. Marketing sohasidagi bilim va tajribasini Yevropada orttirgan, amaliyotini esa o'zbekistonlik brendlar asosida quradi. Targ'ibot, sotuvlar va talabalarni butun kurs davomida — birinchi darsdan birinchi tijorat loyihasigacha — to'liq qo'llab-quvvatlashga javobgar." }
+      kicker:"Asoschi",
+      title:"IZI AI ortida kim turadi",
+      iskandar:{ tag:"IZI AI asoschisi", role:"AI-mutaxassis &amp; DoP", bio:"AI-mutaxassis va operator-rejissyor (DoP). Amaliyotini xalqaro, asosan yevropalik brendlar asosida quradi. Bilim va tajribasini Yevropada orttirgan, u yerda klassik video ishlab chiqarish va AI vositalarini uyg'unlashtirib, premium reklama videolarini yaratish bo'yicha o'z uslubini shakllantirgan." }
     },
     portfolio: {
       kicker:"Portfolio",
@@ -89,10 +87,9 @@ const I18N = {
       scroll:"Scroll down"
     },
     team: {
-      kicker:"Team",
-      title:"The people behind it",
-      iskandar:{ tag:"Founder of IZI AI", role:"AI specialist &amp; DoP", bio:"AI specialist and director of photography (DoP). Builds his practice on international, mainly European brands. Gained his knowledge and experience in Europe, where at the crossroads of classic filmmaking and AI tools he developed his own approach to creating premium advertising videos." },
-      mirolim:{ role:"Marketing &amp; Sales, founder of Octa Creative Agency", bio:"Marketing and sales specialist, founder of the creative agency Octa Creative Agency. Gained his marketing knowledge and experience in Europe and builds his practice on Uzbek brands. Responsible for promotion, sales and full support of students throughout the course — from the first lesson to the first commercial project." }
+      kicker:"Founder",
+      title:"Who's behind IZI AI",
+      iskandar:{ tag:"Founder of IZI AI", role:"AI specialist &amp; DoP", bio:"AI specialist and director of photography (DoP). Builds his practice on international, mainly European brands. Gained his knowledge and experience in Europe, where at the crossroads of classic filmmaking and AI tools he developed his own approach to creating premium advertising videos." }
     },
     portfolio: {
       kicker:"Portfolio",

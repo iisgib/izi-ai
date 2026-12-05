@@ -413,25 +413,6 @@ button{ font-family: inherit; cursor:pointer; }
   background: var(--cream); border-radius:999px; padding: 6px 13px;
 }
 
-.team-support{
-  margin-top: 28px;
-  display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items:stretch;
-  background: var(--white); border: 1px solid rgba(29,28,26,0.08); border-radius: var(--radius); overflow:hidden;
-}
-.team-support-photo{
-  position:relative; min-height: 340px; overflow:hidden;
-  background: linear-gradient(135deg, var(--charcoal), var(--charcoal-2));
-}
-.team-support-photo img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center;
-  filter: grayscale(30%); transition: filter .6s, transform .8s var(--ease);
-}
-.team-support:hover .team-support-photo img{ filter:grayscale(0%); transform: scale(1.03); }
-.team-support-info{ padding: 36px 40px 36px 0; display:flex; flex-direction:column; justify-content:center; }
-.team-support-info h4{ font-family: var(--font-display); font-weight:600; font-size:1.4rem; }
-.team-support .team-role{ margin-top:6px; margin-bottom:14px; }
-.team-support .team-bio{ font-size:.94rem; max-width:560px; }
-.team-support .team-brand-list{ max-width:560px; }
 
 /* ============================================================
    Portfolio (industry cards)
@@ -693,9 +674,6 @@ body.pf-open{ overflow:hidden; }
   .team-lead{ grid-template-columns:1fr; }
   .team-lead-photo{ min-height: 320px; }
   .team-lead-info{ padding: 32px; }
-  .team-support{ grid-template-columns:1fr; }
-  .team-support-photo{ min-height: 280px; }
-  .team-support-info{ padding: 32px; }
   .waitlist{ grid-template-columns:1fr; padding: 36px 28px; }
   .contact-cards{ grid-template-columns:1fr 1fr; }
   .big-links-grid{ grid-template-columns:1fr; }
