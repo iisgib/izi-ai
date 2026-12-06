@@ -168,6 +168,20 @@ window.PORTFOLIO = {
   ],
   "series": [
     {
+      "yt": "vDC28D-38_M",
+      "title": "The Keeper",
+      "poster": "assets/portfolio/series/yt-keeper.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "yt": "K5grtIoNKdU",
+      "title": "Boy with a Camera",
+      "poster": "assets/portfolio/series/yt-boy.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
       "src": "assets/portfolio/series/1.mp4",
       "poster": "assets/portfolio/series/1.jpg",
       "w": 960,
@@ -246,6 +260,14 @@ window.PORTFOLIO = {
       "poster": "assets/portfolio/technology/1.jpg",
       "w": 960,
       "h": 720
+    }
+  ],
+  "branding": [
+    {
+      "src": "assets/portfolio/branding/1.mp4",
+      "poster": "assets/portfolio/branding/1.jpg",
+      "w": 960,
+      "h": 540
     }
   ]
 };

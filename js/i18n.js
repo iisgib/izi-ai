@@ -27,7 +27,7 @@ const I18N = {
       open:"Смотреть работы",
       close:"Закрыть",
       horeca:"HoReCa", jewellery:"Ювелирные изделия", cars:"Авто", construction:"Строительство", fashion:"Мода",
-      series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии"
+      series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг"
     },
     links: {
       academyTitle:"Об академии",
@@ -62,7 +62,7 @@ const I18N = {
       open:"Ishlarni ko'rish",
       close:"Yopish",
       horeca:"HoReCa", jewellery:"Zargarlik buyumlari", cars:"Avtomobillar", construction:"Qurilish", fashion:"Moda",
-      series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya"
+      series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending"
     },
     links: {
       academyTitle:"Akademiya haqida",
@@ -97,7 +97,7 @@ const I18N = {
       open:"View work",
       close:"Close",
       horeca:"HoReCa", jewellery:"Jewellery", cars:"Cars", construction:"Construction", fashion:"Fashion",
-      series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology"
+      series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding"
     },
     links: {
       academyTitle:"About the academy",

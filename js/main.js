@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const titleEl = document.getElementById('pfTitle');
   const counterEl = document.getElementById('pfCounter');
   const closeBtn = document.getElementById('pfClose');
+  const ytFrame = document.getElementById('pfYouTube');
   const cards = document.querySelectorAll('.portfolio-card');
   const gallery = window.PORTFOLIO || {};
   let activeCard = null;
@@ -28,15 +29,32 @@ document.addEventListener('DOMContentLoaded', () => {
     card.appendChild(badge);
   });
 
+  function stopYouTube() {
+    ytFrame.hidden = true;
+    ytFrame.removeAttribute('src');
+  }
+
   function playClip(index) {
     const item = activeList[index];
     if (!item) return;
     activeIndex = index;
-    player.poster = item.poster;
-    player.src = item.src;
-    const p = player.play();
-    if (p) p.catch(() => {});
-    counterEl.textContent = activeList.length > 1 ? `${index + 1} / ${activeList.length}` : '';
+    const label = activeList.length > 1 ? `${index + 1} / ${activeList.length}` : '';
+    counterEl.textContent = item.title ? (label ? `${item.title} · ${label}` : item.title) : label;
+    if (item.yt) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.hidden = true;
+      ytFrame.hidden = false;
+      ytFrame.src = `https://www.youtube-nocookie.com/embed/${item.yt}?autoplay=1&rel=0&modestbranding=1`;
+    } else {
+      stopYouTube();
+      player.hidden = false;
+      player.poster = item.poster;
+      player.src = item.src;
+      const p = player.play();
+      if (p) p.catch(() => {});
+    }
     thumbsEl.querySelectorAll('.pf-thumb').forEach((t, i) => {
       t.classList.toggle('active', i === index);
       t.setAttribute('aria-current', i === index ? 'true' : 'false');
@@ -69,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     player.pause();
     player.removeAttribute('src');
     player.load();
+    stopYouTube();
     modal.hidden = true;
     document.body.classList.remove('pf-open');
     if (activeCard) activeCard.focus({ preventScroll: true });
