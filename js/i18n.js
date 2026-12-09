@@ -17,9 +17,10 @@ const I18N = {
       scroll:"Листайте вниз"
     },
     team: {
-      kicker:"Основатель",
+      kicker:"Команда",
       title:"Кто стоит за IZI AI",
-      iskandar:{ tag:"Основатель IZI AI", role:"AI-специалист &amp; DoP", bio:"AI-специалист и режиссёр операторской постановки (DoP). Строит практику на международных, преимущественно европейских брендах. Знания и опыт получил в Европе, где на стыке классического кинопроизводства и AI-инструментов сформировал собственный подход к созданию премиальных рекламных видео." }
+      iskandar:{ tag:"Основатель IZI AI", role:"AI-специалист &amp; DoP", bio:"AI-специалист и режиссёр операторской постановки (DoP). Строит практику на международных, преимущественно европейских брендах. Знания и опыт получил в Европе, где на стыке классического кинопроизводства и AI-инструментов сформировал собственный подход к созданию премиальных рекламных видео." },
+      shox:{ tag:"Сооснователь Izi Creates", role:"Продюсер &amp; руководитель проектов", kicker:"Портфолио · Shox", bio:"Два года в Unite Agency — агентстве маркетинга и SMM: работал с бизнесом от ресторанов и туризма до производства и строительства, поэтому знает, какой видеоконтент работает на бизнес. Продюсер музыкальных клипов и директор лейбла Number Nine Music. В Izi Creates ведёт проекты с клиентами на всех этапах и отвечает за качество результата — от рекламного ролика до клипа." }
     },
     portfolio: {
       kicker:"Портфолио",
@@ -52,9 +53,10 @@ const I18N = {
       scroll:"Pastga aylantiring"
     },
     team: {
-      kicker:"Asoschi",
+      kicker:"Jamoa",
       title:"IZI AI ortida kim turadi",
-      iskandar:{ tag:"IZI AI asoschisi", role:"AI-mutaxassis &amp; DoP", bio:"AI-mutaxassis va operator-rejissyor (DoP). Amaliyotini xalqaro, asosan yevropalik brendlar asosida quradi. Bilim va tajribasini Yevropada orttirgan, u yerda klassik video ishlab chiqarish va AI vositalarini uyg'unlashtirib, premium reklama videolarini yaratish bo'yicha o'z uslubini shakllantirgan." }
+      iskandar:{ tag:"IZI AI asoschisi", role:"AI-mutaxassis &amp; DoP", bio:"AI-mutaxassis va operator-rejissyor (DoP). Amaliyotini xalqaro, asosan yevropalik brendlar asosida quradi. Bilim va tajribasini Yevropada orttirgan, u yerda klassik video ishlab chiqarish va AI vositalarini uyg'unlashtirib, premium reklama videolarini yaratish bo'yicha o'z uslubini shakllantirgan." },
+      shox:{ tag:"Izi Creates hammuassisi", role:"Prodyuser &amp; loyiha rahbari", kicker:"Portfolio · Shox", bio:"Unite Agency marketing va SMM agentligida ikki yil ishlagan: restoran va turizmdan tortib ishlab chiqarish va qurilishgacha turli sohadagi biznes bilan ishlagan, shu sababli biznes uchun qanday video kontent ishlashini yaxshi biladi. Musiqiy klip prodyuseri va Number Nine Music leybli direktori. Izi Creates'da mijozlar loyihalarini barcha bosqichlarda olib boradi va natija sifatiga javob beradi — reklama rolikidan musiqiy klipgacha." }
     },
     portfolio: {
       kicker:"Portfolio",
@@ -87,9 +89,10 @@ const I18N = {
       scroll:"Scroll down"
     },
     team: {
-      kicker:"Founder",
+      kicker:"Team",
       title:"Who's behind IZI AI",
-      iskandar:{ tag:"Founder of IZI AI", role:"AI specialist &amp; DoP", bio:"AI specialist and director of photography (DoP). Builds his practice on international, mainly European brands. Gained his knowledge and experience in Europe, where at the crossroads of classic filmmaking and AI tools he developed his own approach to creating premium advertising videos." }
+      iskandar:{ tag:"Founder of IZI AI", role:"AI specialist &amp; DoP", bio:"AI specialist and director of photography (DoP). Builds his practice on international, mainly European brands. Gained his knowledge and experience in Europe, where at the crossroads of classic filmmaking and AI tools he developed his own approach to creating premium advertising videos." },
+      shox:{ tag:"Co-founder of Izi Creates", role:"Producer &amp; project lead", kicker:"Portfolio · Shox", bio:"Two years at Unite Agency, a marketing and SMM agency: worked with businesses from restaurants and tourism to manufacturing and construction, so he knows which video content works for business. Music video producer and director of the Number Nine Music label. At Izi Creates he leads client projects at every stage and owns the quality of the result — from a commercial to a music video." }
     },
     portfolio: {
       kicker:"Portfolio",

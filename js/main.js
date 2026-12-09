@@ -61,11 +61,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function openViewer(card) {
+  function openViewer(card, start = 0) {
     activeList = gallery[card.dataset.industry] || [];
     if (!activeList.length) return;
     activeCard = card;
-    titleEl.textContent = card.querySelector('figcaption').textContent;
+    titleEl.textContent = card.dataset.viewerTitle || card.querySelector('figcaption').textContent;
     thumbsEl.innerHTML = '';
     thumbsEl.hidden = activeList.length < 2;
     activeList.forEach((item, i) => {
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     modal.hidden = false;
     document.body.classList.add('pf-open');
-    playClip(0);
+    playClip(start);
     closeBtn.focus();
   }
 
@@ -98,6 +98,14 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', () => openViewer(card));
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(card); }
+    });
+  });
+  document.querySelectorAll('.music-card').forEach(card => {
+    card.dataset.viewerTitle = 'Produced by SHOX';
+    const open = () => openViewer(card, Number(card.dataset.index) || 0);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
     });
   });
   modal.querySelectorAll('[data-pf-close]').forEach(el => el.addEventListener('click', closeViewer));

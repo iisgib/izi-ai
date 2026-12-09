@@ -269,5 +269,35 @@ window.PORTFOLIO = {
       "w": 960,
       "h": 540
     }
+  ],
+  "shox": [
+    {
+      "yt": "tq2K5YrR_do",
+      "title": "ZOFFV, SHADDAD, FURCADE — Откуда будешь бола? (2026)",
+      "poster": "assets/portfolio/shox/1.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "yt": "fT65nEWhpF0",
+      "title": "Ruhsora Emm feat. Ния — Кукуха (2026)",
+      "poster": "assets/portfolio/shox/2.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "yt": "yVunjTXiTyo",
+      "title": "Zoffv feat. YAMADZHI — VES (2026)",
+      "poster": "assets/portfolio/shox/3.jpg",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "yt": "KVhGdulhZJE",
+      "title": "SHOX feat. YAMADZHI — CHANG (2024)",
+      "poster": "assets/portfolio/shox/4.jpg",
+      "w": 1280,
+      "h": 720
+    }
   ]
 };
