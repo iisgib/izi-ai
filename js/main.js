@@ -485,3 +485,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+
+/* align person photo with the top of the portfolio cards */
+(function(){
+  function sync(){
+    document.querySelectorAll('.person').forEach(function(p){
+      var w=p.querySelector('.person-work'), g=w&&w.querySelector('.portfolio-grid, .music-grid');
+      if(!g) return;
+      if(window.innerWidth<=960){ p.style.removeProperty('--person-head-h'); return; }
+      p.style.setProperty('--person-head-h', (g.getBoundingClientRect().top - w.getBoundingClientRect().top) + 'px');
+    });
+  }
+  window.addEventListener('load', sync); window.addEventListener('resize', sync);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sync);
+  sync();
+})();

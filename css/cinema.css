@@ -238,3 +238,13 @@ body.cinema{
 @media (min-width: 1300px){ .cinema .person .portfolio-grid{ grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 961px) and (max-width: 1299px){ .cinema .person{ grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
 @media (max-width: 960px){ .cinema .person{ grid-template-columns: minmax(0,1fr); } }
+
+/* photo aligned with the top edge of the portfolio cards; tag sits at kicker level */
+.person-head{ display:flex; align-items:flex-end; height: var(--person-head-h, auto); padding-bottom: 22px; }
+.person-head .team-lead-tag{ margin:0; }
+.person-card{ border:0; background:transparent; }
+.person-card .team-lead-info{ padding-left:0; padding-right:0; }
+.team-affil{ display:flex; align-items:center; gap:8px; margin: 6px 0 4px; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color: var(--charcoal-2); }
+.team-affil img{ width:22px; height:22px; border-radius:6px; display:block; }
+.team-affil b{ color:#f4f0e8; font-weight:600; }
+@media (max-width: 960px){ .person-head{ height:auto; padding-bottom:16px; } }
