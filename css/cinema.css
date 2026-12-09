@@ -4,12 +4,12 @@
 ============================================================ */
 body.cinema{
   --cream:#0a0a0b; --cream-2:#0f0f11; --charcoal:#f4f0e8; --charcoal-2:#b7b2a7; --white:#141416;
-  --font-display:'Oswald','Space Grotesk','Inter',sans-serif;
+  --font-display:'Jost','Inter',sans-serif; --font-body:'Jost','Inter',sans-serif;
   --radius:4px; --radius-sm:3px;
   --line:rgba(244,240,232,0.14);
-  background:#0a0a0b; color:#f4f0e8;
+  background:#0a0a0b; color:#f4f0e8; overflow-x:clip;
 }
-.cinema h1, .cinema h2, .cinema h3{ text-transform:uppercase; letter-spacing:.015em; font-weight:600; }
+.cinema h1, .cinema h2, .cinema h3{ text-transform:uppercase; letter-spacing:.04em; font-weight:500; }
 .cinema ::selection{ background: var(--fuchsia); color:#0a0a0b; }
 
 /* labels */
@@ -50,9 +50,12 @@ body.cinema{
 }
 .cinema .network-canvas{ z-index:0; opacity:.5; mix-blend-mode: screen; }
 .cinema .hero--minimal .hero-title, .cinema .hero-title{
-  font-size: clamp(2.5rem, 7.2vw, 6.4rem); line-height:.98; letter-spacing:.005em; color:#f4f0e8;
+  font-size: min(5.3vw, 4.7rem); line-height:1.16; letter-spacing:.035em; font-weight:500; color:#f4f0e8;
 }
-.cinema .hero--minimal .hero-inner{ max-width: 980px; }
+.cinema .hero-title span{ padding-top:.12em; }
+.cinema .hero-title span:first-child{ white-space:nowrap; }
+.cinema .hero-title span:last-child{ text-wrap:balance; }
+.cinema .hero--minimal .hero-inner{ max-width: 1180px; }
 .cinema .hero-sub{ color: rgba(244,240,232,0.82); max-width: 560px; font-size: clamp(.98rem, 1.25vw, 1.1rem); }
 .cinema .hero-cta{ align-items:center; gap:28px; margin-top:34px; }
 .hero-link{
@@ -99,7 +102,7 @@ body.cinema{
 .ba-frame:focus-visible{ outline:2px solid var(--fuchsia); }
 .ba-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
 .ba-clip{ position:absolute; inset:0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.ba-before{ filter: grayscale(.9) contrast(.62) brightness(1.18) blur(1.2px); }
+.ba-before{ background:#2a2d2d; }
 .ba-handle{
   position:absolute; top:0; bottom:0; left: var(--pos); width:2px; margin-left:-1px; background:#f4f0e8; pointer-events:none;
 }
@@ -165,3 +168,5 @@ body.cinema{
 .cinema .portfolio-card:hover .portfolio-count, .cinema .music-card:hover::before{ color:#0a0a0b; }
 .cinema .pf-close:hover{ color:#0a0a0b; }
 .cinema .team-lead-tag{ color: var(--fuchsia); }
+.cinema .big-links-grid{ grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px){ .cinema .big-link-title{ font-size: 1.5rem; overflow-wrap:anywhere; } }
