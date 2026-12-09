@@ -10,7 +10,7 @@ body.cinema{
   background:#0a0a0b; color:#f4f0e8;
 }
 .cinema h1, .cinema h2, .cinema h3{ text-transform:uppercase; letter-spacing:.015em; font-weight:600; }
-.cinema ::selection{ background: var(--fuchsia); color:#fff; }
+.cinema ::selection{ background: var(--fuchsia); color:#0a0a0b; }
 
 /* labels */
 .cinema .section-kicker, .cinema .team-lead-tag, .cinema .team-role, .cinema .scroll-hint small{
@@ -32,7 +32,7 @@ body.cinema{
 /* buttons: sharp, uppercase */
 .cinema .btn{ border-radius:0; text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; font-weight:700; }
 .cinema .btn-primary{ background:#f4f0e8; color:#0a0a0b; }
-.cinema .btn-primary:hover{ background: var(--fuchsia); color:#fff; }
+.cinema .btn-primary:hover{ background: var(--fuchsia); color:#0a0a0b; }
 .cinema .btn-ghost{ color:#f4f0e8; border-color: rgba(244,240,232,0.4); }
 
 /* ---------------- Hero ---------------- */
@@ -81,7 +81,7 @@ body.cinema{
 /* ---------------- Portfolio cards ---------------- */
 @media (min-width: 961px){ .cinema .portfolio-grid{ grid-template-columns: repeat(6, 1fr); gap:12px; } }
 .cinema .portfolio-card, .cinema .music-card{ background:#000; border:1px solid var(--line); }
-.cinema .portfolio-card:hover, .cinema .music-card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.6); border-color: rgba(255,31,143,0.6); }
+.cinema .portfolio-card:hover, .cinema .music-card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.6); border-color: rgba(133,206,209,0.6); }
 .cinema .portfolio-card figcaption{ color:#fff; font-family: var(--font-display); text-transform:uppercase; letter-spacing:.12em; font-size:.82rem; font-weight:500; }
 .cinema .portfolio-card figcaption::before{ border-radius:0; width:14px; height:2px; }
 .cinema .portfolio-count, .cinema .music-card::before{ color:#fff; border-radius:0; }
@@ -121,9 +121,9 @@ body.cinema{
 .cinema .big-links{ background:#0a0a0b; padding: 0 0 120px; }
 .cinema .big-links-grid{ grid-template-columns:1fr; }
 .cinema .big-link-card{ background: transparent; color:#f4f0e8; border:1px solid rgba(244,240,232,0.35); border-radius:0; min-height:200px; transition: transform .4s var(--ease), border-color .3s, background .3s; }
-.cinema .big-link-card:hover{ transform:none; border-color: var(--fuchsia); background: rgba(255,31,143,0.06); box-shadow:none; }
+.cinema .big-link-card:hover{ transform:none; border-color: var(--fuchsia); background: rgba(133,206,209,0.06); box-shadow:none; }
 .cinema .big-link-title{ font-family: var(--font-display); text-transform:uppercase; letter-spacing:.02em; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight:600; }
-.cinema .big-link-arrow{ border-radius:0; background: var(--fuchsia); color:#fff; }
+.cinema .big-link-arrow{ border-radius:0; background: var(--fuchsia); color:#0a0a0b; }
 .cinema .contact{ background:#0a0a0b; }
 .cinema .contact-card{ background:#111113; border-color: var(--line); border-radius:0; }
 .cinema .contact-card:hover{ background:#f4f0e8; color:#0a0a0b; border-color:#f4f0e8; }
@@ -131,7 +131,7 @@ body.cinema{
 .cinema .footer-copy{ color: rgba(244,240,232,0.55); }
 .cinema .footer-contact a{ color: rgba(244,240,232,0.85); }
 .cinema .phone-fab{ background:#f4f0e8; color:#0a0a0b; box-shadow: 0 14px 32px rgba(0,0,0,0.6); }
-.cinema .phone-fab:hover{ background: var(--fuchsia); color:#fff; }
+.cinema .phone-fab:hover{ background: var(--fuchsia); color:#0a0a0b; }
 
 /* ---------------- Viewer modal ---------------- */
 .cinema .pf-dialog{ background:#0e0e10; color:#f4f0e8; border:1px solid var(--line); border-radius:0; }
@@ -159,3 +159,9 @@ body.cinema{
 .cinema .back-link{ letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
 .cinema .pitch-hero{ background:#0a0a0b; }
 @media (max-width: 560px){ .cinema .scroll-hint{ display:none; } }
+
+/* dark text on the aqua accent */
+.ba-frame:hover .ba-handle span, .ba-frame.drag .ba-handle span{ color:#0a0a0b; }
+.cinema .portfolio-card:hover .portfolio-count, .cinema .music-card:hover::before{ color:#0a0a0b; }
+.cinema .pf-close:hover{ color:#0a0a0b; }
+.cinema .team-lead-tag{ color: var(--fuchsia); }

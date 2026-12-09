@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/cinema.css">
+<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/cinema.css?v=3">
 <style>
   .pitch-header{ padding: 26px 0; }
   .pitch-header .header-inner{ padding: 0 28px; }
@@ -29,7 +29,7 @@
     transition: transform .1s linear, box-shadow .4s var(--ease), border-color .4s;
     transform-style: preserve-3d; will-change: transform;
   }
-  .benefit-card:hover{ box-shadow: 0 22px 44px rgba(29,28,26,0.1); border-color: rgba(255,31,143,0.35); }
+  .benefit-card:hover{ box-shadow: 0 22px 44px rgba(29,28,26,0.1); border-color: rgba(133,206,209,0.35); }
   .benefit-icon{ font-size:1.8rem; }
   .benefit-card h3{ font-size:1.15rem; margin-top:14px; }
   .benefit-card p{ margin-top:10px; color: var(--charcoal-2); font-size:.92rem; line-height:1.6; }
@@ -295,8 +295,8 @@
   </div>
 </footer>
 
-<script src="js/i18n.js"></script>
-<script src="js/i18n-pages.js"></script>
+<script src="js/i18n.js?v=3"></script>
+<script src="js/i18n-pages.js?v=3"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   initLanguage();
