@@ -231,3 +231,10 @@ body.cinema{
 .cinema .about-stats{ background: transparent; color:#f4f0e8; border:1px solid var(--line); border-left:0; border-right:0; border-radius:0; }
 .cinema .stat-num{ font-family: var(--font-display); font-weight:500; color: var(--fuchsia); letter-spacing:.02em; }
 .cinema .stat-label{ color: var(--charcoal-2); }
+
+/* wide person panels: edge to edge */
+.cinema .team > .container, .cinema .site-header .header-inner{ max-width: none; padding-left: clamp(16px, 2.2vw, 40px); padding-right: clamp(16px, 2.2vw, 40px); }
+.cinema .person{ grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 56px); padding: clamp(24px, 2.6vw, 48px); }
+@media (min-width: 1300px){ .cinema .person .portfolio-grid{ grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 961px) and (max-width: 1299px){ .cinema .person{ grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@media (max-width: 960px){ .cinema .person{ grid-template-columns: minmax(0,1fr); } }
