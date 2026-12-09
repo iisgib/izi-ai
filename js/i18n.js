@@ -32,6 +32,7 @@ const I18N = {
       series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг"
     },
     ba: { kicker:"Режиссёрский взгляд", title:"Тот же кадр. Другой взгляд.", sub:"Потяните ползунок: слева превиз из Blender, справа финальный кадр после света, цвета и AI-обработки.", before:"Превиз в Blender", after:"Финальный кадр", aria:"Сравнение до и после" },
+    nav: { about:"О нас", services:"Услуги", home:"Главная" },
     links: {
       collabDesc:"AI-продакшн для брендов: пакеты и цены"
     }
@@ -68,6 +69,7 @@ const I18N = {
       series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending"
     },
     ba: { kicker:"Rejissyor nigohi", title:"Bir xil kadr. Boshqa nigoh.", sub:"Slayderni suring: chapda Blender previz, o’ngda yorug’lik, rang va AI-ishlovdan keyingi yakuniy kadr.", before:"Blender previz", after:"Yakuniy kadr", aria:"Oldin va keyin taqqoslash" },
+    nav: { about:"Biz haqimizda", services:"Xizmatlar", home:"Bosh sahifa" },
     links: {
       collabDesc:"Brendlar uchun AI-prodakshn: paketlar va narxlar"
     }
@@ -104,6 +106,7 @@ const I18N = {
       series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding"
     },
     ba: { kicker:"Director’s eye", title:"Same frame. Different eye.", sub:"Drag the slider: the Blender previz on the left, the final frame after light, colour and AI on the right.", before:"Blender previz", after:"Final frame", aria:"Before and after comparison" },
+    nav: { about:"About", services:"Services", home:"Home" },
     links: {
       collabDesc:"AI production for brands: packages and prices"
     }
