@@ -14,7 +14,8 @@ const I18N = {
       title1:"Коммерческие AI-видео.",
       title2:"Снято <em class=\"accent\">взглядом режиссёра</em>.",
       sub:"Мы создаём рекламные видео для брендов, соединяя режиссёрское видение и AI-инструменты — опыт международных съёмок и локальный рынок Узбекистана в одном проекте.",
-      scroll:"Листайте вниз"
+      scroll:"Листайте вниз",
+      cta1:"Написать в WhatsApp", cta2:"Смотреть работы"
     },
     team: {
       kicker:"Команда",
@@ -30,9 +31,8 @@ const I18N = {
       horeca:"HoReCa", jewellery:"Ювелирные изделия", cars:"Авто", construction:"Строительство", fashion:"Мода",
       series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг"
     },
+    ba: { kicker:"Режиссёрский взгляд", title:"Тот же кадр. Другой взгляд.", sub:"Потяните ползунок: слева плоская картинка, справа финальный кадр после света, цвета и грейда.", before:"Плоский лог", after:"Финальный грейд", aria:"Сравнение до и после" },
     links: {
-      academyTitle:"Об академии",
-      academyDesc:"Курсы, программа обучения и формат",
       collabDesc:"AI-продакшн для брендов: пакеты и цены"
     }
   },
@@ -50,7 +50,8 @@ const I18N = {
       title1:"Tijorat AI-videolari.",
       title2:"<em class=\"accent\">Rejissyor nigohi</em> bilan suratga olingan.",
       sub:"Biz rejissyor ko'rinishi va AI vositalarini birlashtirib, brendlar uchun reklama videolarini yaratamiz — xalqaro suratga olish tajribasi va O'zbekiston mahalliy bozori bitta loyihada.",
-      scroll:"Pastga aylantiring"
+      scroll:"Pastga aylantiring",
+      cta1:"WhatsApp’da yozish", cta2:"Ishlarni ko’rish"
     },
     team: {
       kicker:"Jamoa",
@@ -66,9 +67,8 @@ const I18N = {
       horeca:"HoReCa", jewellery:"Zargarlik buyumlari", cars:"Avtomobillar", construction:"Qurilish", fashion:"Moda",
       series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending"
     },
+    ba: { kicker:"Rejissyor nigohi", title:"Bir xil kadr. Boshqa nigoh.", sub:"Slayderni suring: chapda yassi tasvir, o’ngda yorug’lik, rang va gradingdan keyingi yakuniy kadr.", before:"Yassi log", after:"Yakuniy grading", aria:"Oldin va keyin taqqoslash" },
     links: {
-      academyTitle:"Akademiya haqida",
-      academyDesc:"Kurslar, o'quv dasturi va format",
       collabDesc:"Brendlar uchun AI-prodakshn: paketlar va narxlar"
     }
   },
@@ -86,7 +86,8 @@ const I18N = {
       title1:"Commercial AI videos.",
       title2:"Shot through a <em class=\"accent\">director's eye</em>.",
       sub:"We create advertising videos for brands, combining a director's vision with AI tools — international shoot experience and the local Uzbekistan market in one project.",
-      scroll:"Scroll down"
+      scroll:"Scroll down",
+      cta1:"Message on WhatsApp", cta2:"View work"
     },
     team: {
       kicker:"Team",
@@ -102,9 +103,8 @@ const I18N = {
       horeca:"HoReCa", jewellery:"Jewellery", cars:"Cars", construction:"Construction", fashion:"Fashion",
       series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding"
     },
+    ba: { kicker:"Director’s eye", title:"Same frame. Different eye.", sub:"Drag the slider: a flat image on the left, the final frame after light, colour and grade on the right.", before:"Flat log", after:"Final grade", aria:"Before and after comparison" },
     links: {
-      academyTitle:"About the academy",
-      academyDesc:"Courses, curriculum and format",
       collabDesc:"AI production for brands: packages and prices"
     }
   }

@@ -201,6 +201,64 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('video[data-autoplay]').forEach(v => videoIO.observe(v));
   }
 
+
+  /* ---------- Before / after slider ---------- */
+  const baFrame = document.getElementById('baFrame');
+  if (baFrame) {
+    const baA = document.getElementById('baAfter');
+    const baB = document.getElementById('baBefore');
+    let pos = 50, dragging = false, sweep = null;
+    const setPos = (v) => {
+      pos = Math.max(0, Math.min(100, v));
+      baFrame.style.setProperty('--pos', pos + '%');
+      baFrame.setAttribute('aria-valuenow', Math.round(pos));
+    };
+    const fromEvent = (e) => {
+      const r = baFrame.getBoundingClientRect();
+      setPos(((e.clientX - r.left) / r.width) * 100);
+    };
+    baFrame.addEventListener('pointerdown', (e) => {
+      dragging = true; sweep = null; baFrame.classList.add('drag');
+      baFrame.setPointerCapture(e.pointerId); fromEvent(e);
+    });
+    baFrame.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; baFrame.classList.remove('drag'); };
+    baFrame.addEventListener('pointerup', stop);
+    baFrame.addEventListener('pointercancel', stop);
+    baFrame.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + 5); }
+    });
+    // keep both layers on the same frame
+    const syncLoop = () => {
+      if (!baA.paused && Math.abs(baA.currentTime - baB.currentTime) > 0.06) baB.currentTime = baA.currentTime;
+      requestAnimationFrame(syncLoop);
+    };
+    const baIO = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!reduceMotion) {
+            baA.play().catch(() => {}); baB.play().catch(() => {});
+            if (!baFrame.dataset.swept) {
+              baFrame.dataset.swept = '1';
+              const t0 = performance.now();
+              sweep = (t) => {
+                const k = (t - t0) / 2600;
+                if (!sweep) return;
+                if (k >= 1) { sweep = null; setPos(50); return; }
+                setPos(50 + Math.sin(k * Math.PI * 2) * 32 * (1 - k * 0.4));
+                requestAnimationFrame(sweep);
+              };
+              requestAnimationFrame(sweep);
+            }
+          }
+        } else { baA.pause(); baB.pause(); }
+      });
+    }, { threshold: 0.35 });
+    baIO.observe(baFrame);
+    if (!reduceMotion) requestAnimationFrame(syncLoop);
+  }
+
   /* ---------- Hero: particles, ripples, camera viewfinder, parallax ---------- */
   const hero = document.querySelector('.hero');
   const canvas = document.getElementById('networkCanvas');
@@ -212,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const vf = document.getElementById('viewfinder');
     const tcEl = document.getElementById('vfTimecode');
     const FUCHSIA = '255,31,143';
-    const CHARCOAL = '29,28,26';
+    const CHARCOAL = '244,240,232';
     const REPEL = 150;
     const LINK = 135;
 

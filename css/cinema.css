@@ -1,0 +1,161 @@
+/* ============================================================
+   Cinema theme — dark, film-like look (inspired by cinematic agency sites)
+   Applied with <body class="cinema">; inverts the light tokens and restyles surfaces.
+============================================================ */
+body.cinema{
+  --cream:#0a0a0b; --cream-2:#0f0f11; --charcoal:#f4f0e8; --charcoal-2:#b7b2a7; --white:#141416;
+  --font-display:'Oswald','Space Grotesk','Inter',sans-serif;
+  --radius:4px; --radius-sm:3px;
+  --line:rgba(244,240,232,0.14);
+  background:#0a0a0b; color:#f4f0e8;
+}
+.cinema h1, .cinema h2, .cinema h3{ text-transform:uppercase; letter-spacing:.015em; font-weight:600; }
+.cinema ::selection{ background: var(--fuchsia); color:#fff; }
+
+/* labels */
+.cinema .section-kicker, .cinema .team-lead-tag, .cinema .team-role, .cinema .scroll-hint small{
+  font-family: var(--font-body); letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:600;
+}
+.cinema .section-kicker{ color: var(--charcoal-2); display:flex; align-items:center; gap:12px; }
+.cinema .section-kicker::before{ content:''; width:26px; height:1px; background: var(--fuchsia); }
+.cinema .section-title{ font-size: clamp(2rem, 4.4vw, 3.4rem); line-height:1.02; }
+.cinema .portfolio-title{ font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+
+/* header + language switch */
+.cinema .site-header{ background: linear-gradient(to bottom, rgba(10,10,11,0.75), rgba(10,10,11,0)); backdrop-filter:none; -webkit-backdrop-filter:none; }
+.cinema .site-header.scrolled{ background: rgba(10,10,11,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.cinema .lang-switch{ border-radius:0; border:1px solid rgba(244,240,232,0.4); }
+.cinema .lang-btn{ letter-spacing:.14em; color:#f4f0e8; }
+.cinema .lang-btn.active{ background:#f4f0e8; color:#0a0a0b; }
+.cinema .progress-bar{ background: var(--fuchsia); }
+
+/* buttons: sharp, uppercase */
+.cinema .btn{ border-radius:0; text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; font-weight:700; }
+.cinema .btn-primary{ background:#f4f0e8; color:#0a0a0b; }
+.cinema .btn-primary:hover{ background: var(--fuchsia); color:#fff; }
+.cinema .btn-ghost{ color:#f4f0e8; border-color: rgba(244,240,232,0.4); }
+
+/* ---------------- Hero ---------------- */
+.cinema .hero{ background:#0a0a0b; align-items:flex-end; padding: 150px 0 110px; }
+.cinema .hero-bg{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
+  filter: saturate(1.05) contrast(1.05);
+  transform: translate3d(calc(var(--nx, 0) * -10px), calc(var(--ny, 0) * -8px), 0) scale(1.06);
+}
+.cinema .hero-shade{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(to top, rgba(10,10,11,0.96) 0%, rgba(10,10,11,0.55) 38%, rgba(10,10,11,0.2) 70%, rgba(10,10,11,0.5) 100%),
+    linear-gradient(to right, rgba(10,10,11,0.7) 0%, rgba(10,10,11,0) 65%);
+}
+.cinema .network-canvas{ z-index:0; opacity:.5; mix-blend-mode: screen; }
+.cinema .hero--minimal .hero-title, .cinema .hero-title{
+  font-size: clamp(2.5rem, 7.2vw, 6.4rem); line-height:.98; letter-spacing:.005em; color:#f4f0e8;
+}
+.cinema .hero--minimal .hero-inner{ max-width: 980px; }
+.cinema .hero-sub{ color: rgba(244,240,232,0.82); max-width: 560px; font-size: clamp(.98rem, 1.25vw, 1.1rem); }
+.cinema .hero-cta{ align-items:center; gap:28px; margin-top:34px; }
+.hero-link{
+  font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#f4f0e8;
+  padding-bottom:6px; border-bottom:1px solid rgba(244,240,232,0.5); transition: color .3s, border-color .3s;
+}
+.hero-link:hover{ color: var(--fuchsia); border-color: var(--fuchsia); }
+.cinema .scroll-hint{ bottom:28px; }
+.cinema .scroll-hint span{ background: linear-gradient(#f4f0e8, transparent); }
+.cinema .vf-rec{ color:#f4f0e8; }
+.cinema .vf-tc{ color: rgba(244,240,232,0.85); }
+
+/* ---------------- Team ---------------- */
+.cinema .team{ background:#0a0a0b; padding: 110px 0 40px; }
+.cinema .team--second{ padding: 20px 0 110px; }
+.cinema .team-lead{ background:#111113; border:1px solid var(--line); }
+.cinema .team-lead-photo{ background: linear-gradient(135deg,#1b1b1e,#0e0e10); }
+.cinema .team-lead-photo img{ filter: grayscale(100%) contrast(1.05); }
+.cinema .team-lead:hover .team-lead-photo img{ filter: grayscale(0%); }
+.cinema .team-lead-tag{ border-radius:0; background: transparent; border:1px solid var(--fuchsia); color: var(--fuchsia); padding:6px 12px; }
+.cinema .team-lead-info h3{ font-size:2rem; }
+.cinema .team-lead--compact .team-lead-info h3{ font-size:1.6rem; }
+.cinema .team-brand-list li{ border-radius:0; background:transparent; border:1px solid var(--line); text-transform:uppercase; letter-spacing:.1em; font-size:.68rem; }
+.cinema .team-photo-ph{ color: rgba(244,240,232,0.14); }
+
+/* ---------------- Portfolio cards ---------------- */
+@media (min-width: 961px){ .cinema .portfolio-grid{ grid-template-columns: repeat(6, 1fr); gap:12px; } }
+.cinema .portfolio-card, .cinema .music-card{ background:#000; border:1px solid var(--line); }
+.cinema .portfolio-card:hover, .cinema .music-card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.6); border-color: rgba(255,31,143,0.6); }
+.cinema .portfolio-card figcaption{ color:#fff; font-family: var(--font-display); text-transform:uppercase; letter-spacing:.12em; font-size:.82rem; font-weight:500; }
+.cinema .portfolio-card figcaption::before{ border-radius:0; width:14px; height:2px; }
+.cinema .portfolio-count, .cinema .music-card::before{ color:#fff; border-radius:0; }
+.cinema .music-card figcaption{ color:#fff; }
+
+/* ---------------- Before / after ---------------- */
+.ba{ padding: 110px 0; background:#050506; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.ba-sub{ margin-top:16px; max-width:560px; color: var(--charcoal-2); }
+.ba-frame{
+  --pos: 50%;
+  position:relative; margin-top:44px; width:100%; aspect-ratio: 16 / 8.6; max-height: 78vh;
+  border:2px solid #f4f0e8; background:#000; overflow:hidden; cursor: ew-resize; touch-action: pan-y; user-select:none; -webkit-user-select:none;
+  outline-offset:4px;
+}
+.ba-frame:focus-visible{ outline:2px solid var(--fuchsia); }
+.ba-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.ba-clip{ position:absolute; inset:0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-before{ filter: grayscale(.9) contrast(.62) brightness(1.18) blur(1.2px); }
+.ba-handle{
+  position:absolute; top:0; bottom:0; left: var(--pos); width:2px; margin-left:-1px; background:#f4f0e8; pointer-events:none;
+}
+.ba-handle span{
+  position:absolute; top:50%; left:50%; width:60px; height:60px; margin:-30px 0 0 -30px; border-radius:50%;
+  background: rgba(10,10,11,0.7); border:1px solid #f4f0e8; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem; letter-spacing:.2em; padding-left:.2em; color:#fff;
+  transition: transform .3s var(--ease), background .3s;
+}
+.ba-frame:hover .ba-handle span, .ba-frame.drag .ba-handle span{ transform: scale(1.12); background: var(--fuchsia); border-color: var(--fuchsia); }
+.ba-tag{
+  position:absolute; top:18px; z-index:2; padding:9px 14px; pointer-events:none;
+  font-size:.7rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+}
+.ba-tag--l{ left:18px; background: rgba(10,10,11,0.78); color:#f4f0e8; }
+.ba-tag--r{ right:18px; background:#f4f0e8; color:#0a0a0b; }
+
+/* ---------------- Big link / contact / footer ---------------- */
+.cinema .big-links{ background:#0a0a0b; padding: 0 0 120px; }
+.cinema .big-links-grid{ grid-template-columns:1fr; }
+.cinema .big-link-card{ background: transparent; color:#f4f0e8; border:1px solid rgba(244,240,232,0.35); border-radius:0; min-height:200px; transition: transform .4s var(--ease), border-color .3s, background .3s; }
+.cinema .big-link-card:hover{ transform:none; border-color: var(--fuchsia); background: rgba(255,31,143,0.06); box-shadow:none; }
+.cinema .big-link-title{ font-family: var(--font-display); text-transform:uppercase; letter-spacing:.02em; font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight:600; }
+.cinema .big-link-arrow{ border-radius:0; background: var(--fuchsia); color:#fff; }
+.cinema .contact{ background:#0a0a0b; }
+.cinema .contact-card{ background:#111113; border-color: var(--line); border-radius:0; }
+.cinema .contact-card:hover{ background:#f4f0e8; color:#0a0a0b; border-color:#f4f0e8; }
+.cinema .site-footer{ background:#000; color:#f4f0e8; border-top:1px solid var(--line); }
+.cinema .footer-copy{ color: rgba(244,240,232,0.55); }
+.cinema .footer-contact a{ color: rgba(244,240,232,0.85); }
+.cinema .phone-fab{ background:#f4f0e8; color:#0a0a0b; box-shadow: 0 14px 32px rgba(0,0,0,0.6); }
+.cinema .phone-fab:hover{ background: var(--fuchsia); color:#fff; }
+
+/* ---------------- Viewer modal ---------------- */
+.cinema .pf-dialog{ background:#0e0e10; color:#f4f0e8; border:1px solid var(--line); border-radius:0; }
+.cinema .pf-stage, .cinema .pf-thumb{ border-radius:0; }
+.cinema .pf-title{ font-size:1.15rem; letter-spacing:.06em; }
+.cinema .pf-counter{ color: rgba(244,240,232,0.6); }
+.cinema .pf-close{ color:#f4f0e8; border-color: rgba(244,240,232,0.35); }
+.cinema .pf-thumb{ width:120px; height:68px; }
+
+@media (max-width: 960px){
+  .ba-frame{ aspect-ratio: 4 / 3; }
+  .cinema .hero{ padding: 130px 0 100px; }
+}
+@media (max-width: 560px){
+  .ba{ padding: 80px 0; }
+  .ba-handle span{ width:48px; height:48px; margin:-24px 0 0 -24px; }
+  .ba-tag{ font-size:.6rem; padding:7px 10px; top:12px; }
+  .ba-tag--l{ left:12px; } .ba-tag--r{ right:12px; }
+  .cinema .hero-cta{ align-items:stretch; }
+}
+@media (prefers-reduced-motion: reduce){ .cinema .hero-bg{ transform:none; } }
+
+/* sub-page header logo + cards */
+.cinema .pitch-header .brand-logo-img, .cinema .site-header .brand-logo-img{ filter: brightness(0) invert(1); }
+.cinema .back-link{ letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+.cinema .pitch-hero{ background:#0a0a0b; }
+@media (max-width: 560px){ .cinema .scroll-hint{ display:none; } }

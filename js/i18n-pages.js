@@ -1,39 +1,7 @@
-// Translations for academy.html and collaboration.html (merged into I18N from i18n.js).
+// Translations for collaboration.html (merged into I18N from i18n.js).
 (function () {
   const P = {
     ru: {
-      academy: {
-        meta: { title:"Об академии — IZI AI" },
-        hero: {
-          eyebrow:"IZI AI ACADEMY · ТАШКЕНТ",
-          title:"Операторское мастерство встречается с искусственным интеллектом",
-          text:"Академия IZI AI обучает создавать премиальные рекламные видео с помощью AI-инструментов — на опыте, проверенном на международных кампаниях и локальном рынке Узбекистана.",
-          cta:"Записаться на курс"
-        },
-        brands: { kicker:"С кем мы работали" },
-        about: {
-          kicker:"Чем мы занимаемся",
-          title:"Знания из Европы. Практика — в Узбекистане.",
-          p1:"IZI AI — образовательный проект, который соединяет операторское мастерство (DoP) и передовые AI-инструменты для создания рекламных видео премиального уровня.",
-          p2:"Мы обучаем новое поколение узбекистанских креаторов создавать видео мирового уровня — и зарабатывать на этом, не выезжая за пределы страны. В основе программы — практика Iskandar на международных, преимущественно европейских брендах: от съёмочной площадки и режиссуры до готового рекламного ролика.",
-          stat1:"брендов в портфолио",
-          stat2:"рынка опыта — Европа и Узбекистан",
-          stat3:"академия AI-видео в Узбекистане"
-        },
-        founders: { kicker:"Основатель", title:"Кто будет вас учить" },
-        courses: {
-          kicker:"Обучение",
-          title:"Курсы уже в разработке",
-          sub:"Онлайн и офлайн форматы для тех, кто хочет создавать премиальные AI-видео для брендов и зарабатывать на этом. Стоимость и точные даты старта объявим здесь и в Instagram.",
-          badge:"Скоро",
-          online:{ title:"Онлайн-курс", desc:"Изучайте AI-инструменты для видео из любой точки мира: практические модули, разбор реальных кейсов брендов, обратная связь от менторов.", items:["Гибкий график обучения","Разбор реальных проектов","Обратная связь от Iskandar"] },
-          offline:{ title:"Офлайн-курс в Ташкенте", desc:"Живые занятия в Ташкенте: студийные съёмки, работа с оборудованием и полный AI-пайплайн — от идеи до готового ролика для бренда.", items:["Занятия вживую с командой IZI AI","Съёмочная практика","Поддержка в первых заказах"] },
-          waitlist:{ title:"Оставьте заявку — сообщим о старте первыми", sub:"Заполните форму, и мы свяжемся с вами в WhatsApp, как только откроется набор.", name:"Имя", phone:"Телефон", optOnline:"Онлайн-курс", optOffline:"Офлайн-курс (Ташкент)", submit:"Отправить заявку" },
-          toast:{ sending:"Отправка...", success:"Отправлено успешно!", error:"Заполните имя и телефон.", sendError:"Не удалось отправить. Попробуйте ещё раз или напишите в WhatsApp." }
-        },
-        contact: { title:"Готовы сотрудничать или начать обучение?", text:"Пишите или звоните — ответим в Instagram или WhatsApp, расскажем подробнее о курсах и партнёрстве." },
-        footer: "Ташкент, Узбекистан — AI-школа премиального видео."
-      },
       collab: {
         meta: { title:"Сотрудничество — IZI AI" },
         hero: {
@@ -84,38 +52,6 @@
     },
 
     uz: {
-      academy: {
-        meta: { title:"Akademiya haqida — IZI AI" },
-        hero: {
-          eyebrow:"IZI AI ACADEMY · TOSHKENT",
-          title:"Operatorlik mahorati sun'iy intellekt bilan uchrashadi",
-          text:"IZI AI akademiyasi AI vositalari yordamida premium reklama videolarini yaratishni o'rgatadi — xalqaro kampaniyalar va O'zbekiston mahalliy bozorida sinalgan tajriba asosida.",
-          cta:"Kursga yozilish"
-        },
-        brands: { kicker:"Biz kim bilan ishlaganmiz" },
-        about: {
-          kicker:"Nima bilan shug'ullanamiz",
-          title:"Yevropadagi bilim. Amaliyot — O'zbekistonda.",
-          p1:"IZI AI — operatorlik mahorati (DoP) va ilg'or AI vositalarini birlashtirib, premium darajadagi reklama videolarini yaratishga o'rgatuvchi ta'lim loyihasi.",
-          p2:"Biz yangi avlod o'zbekistonlik kreatorlarni jahon darajasidagi videolar yaratishga va mamlakatdan chiqmasdan shundan daromad topishga o'rgatamiz. Dastur asosida — Iskandarning xalqaro, asosan yevropalik brendlar bilan ishlash amaliyoti: suratga olish maydonchasi va rejissuradan tayyor reklama roligigacha.",
-          stat1:"portfoliodagi brendlar",
-          stat2:"tajriba bozori — Yevropa va O'zbekiston",
-          stat3:"O'zbekistondagi AI-video akademiyasi"
-        },
-        founders: { kicker:"Asoschi", title:"Sizni kim o'qitadi" },
-        courses: {
-          kicker:"Ta'lim",
-          title:"Kurslar allaqachon tayyorlanmoqda",
-          sub:"Brendlar uchun premium AI-videolar yaratishni va shundan daromad topishni istaganlar uchun onlayn va oflayn formatlar. Narx va aniq boshlanish sanalarini shu yerda va Instagram'da e'lon qilamiz.",
-          badge:"Tez orada",
-          online:{ title:"Onlayn kurs", desc:"Dunyoning istalgan nuqtasidan AI video vositalarini o'rganing: amaliy modullar, brendlarning real keyslari tahlili, mentorlardan fikr-mulohaza.", items:["Moslashuvchan o'quv jadvali","Real loyihalar tahlili","Iskandardan fikr-mulohaza"] },
-          offline:{ title:"Toshkentda oflayn kurs", desc:"Toshkentda jonli darslar: studiyada suratga olish, uskunalar bilan ishlash va g'oyadan brend uchun tayyor rolikkacha to'liq AI-jarayon.", items:["IZI AI jamoasi bilan jonli darslar","Suratga olish amaliyoti","Birinchi buyurtmalarda qo'llab-quvvatlash"] },
-          waitlist:{ title:"Ariza qoldiring — birinchilardan bo'lib xabar beramiz", sub:"Formani to'ldiring, qabul ochilishi bilan WhatsApp orqali bog'lanamiz.", name:"Ism", phone:"Telefon", optOnline:"Onlayn kurs", optOffline:"Oflayn kurs (Toshkent)", submit:"Arizani yuborish" },
-          toast:{ sending:"Yuborilmoqda...", success:"Muvaffaqiyatli yuborildi!", error:"Ism va telefon raqamini kiriting.", sendError:"Yuborib bo'lmadi. Qaytadan urinib ko'ring yoki WhatsApp orqali yozing." }
-        },
-        contact: { title:"Hamkorlik yoki o'qishni boshlashga tayyormisiz?", text:"Yozing yoki qo'ng'iroq qiling — Instagram yoki WhatsApp orqali javob beramiz, kurslar va hamkorlik haqida batafsil aytib beramiz." },
-        footer: "Toshkent, O'zbekiston — premium video AI-maktabi."
-      },
       collab: {
         meta: { title:"Hamkorlik — IZI AI" },
         hero: {
@@ -166,38 +102,6 @@
     },
 
     en: {
-      academy: {
-        meta: { title:"About the academy — IZI AI" },
-        hero: {
-          eyebrow:"IZI AI ACADEMY · TASHKENT",
-          title:"Cinematography craft meets artificial intelligence",
-          text:"IZI AI Academy teaches how to create premium advertising videos with AI tools — drawing on experience proven on international campaigns and the local Uzbekistan market.",
-          cta:"Enroll in a course"
-        },
-        brands: { kicker:"Who we've worked with" },
-        about: {
-          kicker:"What we do",
-          title:"Knowledge from Europe. Practice — in Uzbekistan.",
-          p1:"IZI AI is an educational project that combines cinematography (DoP) craft with cutting-edge AI tools to create premium-level advertising videos.",
-          p2:"We teach a new generation of Uzbek creators to make world-class video — and to earn from it without leaving the country. The program is built on Iskandar's practice with international, mainly European brands: from the film set and directing to the finished commercial.",
-          stat1:"brands in the portfolio",
-          stat2:"markets of experience — Europe and Uzbekistan",
-          stat3:"AI video academy in Uzbekistan"
-        },
-        founders: { kicker:"Founder", title:"Who will teach you" },
-        courses: {
-          kicker:"Education",
-          title:"Courses are already in development",
-          sub:"Online and offline formats for those who want to create premium AI videos for brands and earn from it. We'll announce the price and exact start dates here and on Instagram.",
-          badge:"Coming soon",
-          online:{ title:"Online course", desc:"Learn AI video tools from anywhere in the world: practical modules, breakdowns of real brand cases, feedback from mentors.", items:["Flexible study schedule","Breakdowns of real projects","Feedback from Iskandar"] },
-          offline:{ title:"Offline course in Tashkent", desc:"Live classes in Tashkent: studio shoots, work with equipment and the full AI pipeline — from idea to a finished brand video.", items:["Live classes with the IZI AI team","Hands-on shooting practice","Support with your first orders"] },
-          waitlist:{ title:"Leave a request — we'll tell you first when we start", sub:"Fill in the form and we'll contact you on WhatsApp as soon as enrollment opens.", name:"Name", phone:"Phone", optOnline:"Online course", optOffline:"Offline course (Tashkent)", submit:"Send request" },
-          toast:{ sending:"Sending...", success:"Sent successfully!", error:"Please fill in your name and phone.", sendError:"Couldn't send. Try again or message us on WhatsApp." }
-        },
-        contact: { title:"Ready to collaborate or start learning?", text:"Write or call — we'll reply on Instagram or WhatsApp and tell you more about the courses and partnership." },
-        footer: "Tashkent, Uzbekistan — premium video AI school."
-      },
       collab: {
         meta: { title:"Collaboration — IZI AI" },
         hero: {

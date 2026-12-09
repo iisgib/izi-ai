@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IZI AI — коммерческие AI-видео, снятые взглядом режиссёра</title>
-<meta name="description" content="IZI AI — коммерческие AI-видео для брендов, снятые взглядом режиссёра. Основатель — Iskandar Nurmatov. Академия и сотрудничество — в Ташкенте.">
+<meta name="description" content="IZI AI — коммерческие AI-видео для брендов, снятые взглядом режиссёра. Основатель — Iskandar Nurmatov. Ташкент.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cinema.css">
 </head>
-<body data-title-key="meta.title">
+<body class="cinema" data-title-key="meta.title">
 
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
@@ -32,11 +33,8 @@
   <!-- ================= HERO ================= -->
   <section class="hero hero--minimal">
     <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
-    <div class="hero-reel" aria-hidden="true">
-      <div class="reel-card reel-card--1" data-depth="1"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/cars.jpg"><source src="assets/portfolio/cars.mp4" type="video/mp4"></video></div>
-      <div class="reel-card reel-card--2" data-depth="2"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/fashion.jpg"><source src="assets/portfolio/fashion.mp4" type="video/mp4"></video></div>
-      <div class="reel-card reel-card--3" data-depth="3"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/parfum.jpg"><source src="assets/portfolio/parfum.mp4" type="video/mp4"></video></div>
-    </div>
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/portfolio/fashion/1.jpg" aria-hidden="true"><source src="assets/portfolio/fashion/1.mp4" type="video/mp4"></video>
+    <div class="hero-shade" aria-hidden="true"></div>
     <div class="viewfinder" id="viewfinder" aria-hidden="true">
       <i class="vf-corner vf-tl"></i><i class="vf-corner vf-tr"></i><i class="vf-corner vf-bl"></i><i class="vf-corner vf-br"></i>
       <span class="vf-rec"><b></b>REC</span>
@@ -48,6 +46,10 @@
         <span data-i18n="hero.title2">Снято <em class="accent">взглядом режиссёра</em>.</span>
       </h1>
       <p class="hero-sub reveal" data-i18n="hero.sub">Мы создаём рекламные видео для брендов, соединяя режиссёрское видение и AI-инструменты — опыт международных съёмок и локальный рынок Узбекистана в одном проекте.</p>
+      <div class="hero-cta reveal">
+        <a href="https://wa.me/37129341655" target="_blank" rel="noopener" class="btn btn-primary btn-large magnetic" data-i18n="hero.cta1">Написать в WhatsApp</a>
+        <a href="#portfolio" class="hero-link" data-i18n="hero.cta2">Смотреть работы</a>
+      </div>
     </div>
     <div class="scroll-hint reveal" aria-hidden="true">
       <span></span>
@@ -76,7 +78,7 @@
         </div>
       </article>
 
-      <div class="portfolio">
+      <div class="portfolio" id="portfolio">
         <p class="section-kicker reveal" data-i18n="portfolio.kicker">Портфолио</p>
         <h3 class="portfolio-title reveal" data-i18n="portfolio.title">Работы по индустриям</h3>
         <div class="portfolio-grid">
@@ -93,6 +95,30 @@
           <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="technology"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/technology.jpg"><source src="assets/portfolio/technology.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.technology">Технологии</figcaption></figure>
         </div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BEFORE / AFTER ================= -->
+  <section class="ba" id="grade">
+    <div class="container">
+      <p class="section-kicker reveal" data-i18n="ba.kicker">Режиссёрский взгляд</p>
+      <h2 class="section-title reveal" data-i18n="ba.title">Тот же кадр. Другой взгляд.</h2>
+      <p class="ba-sub reveal" data-i18n="ba.sub">Потяните ползунок: слева плоская картинка, справа финальный кадр после света, цвета и грейда.</p>
+      <div class="ba-frame reveal" id="baFrame" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-i18n-aria="ba.aria" aria-label="Сравнение до и после">
+        <video class="ba-video ba-after" id="baAfter" muted loop playsinline preload="none" poster="assets/portfolio/parfum/1.jpg"><source src="assets/portfolio/parfum/1.mp4" type="video/mp4"></video>
+        <div class="ba-clip" id="baClip">
+          <video class="ba-video ba-before" id="baBefore" muted loop playsinline preload="none" poster="assets/portfolio/parfum/1.jpg"><source src="assets/portfolio/parfum/1.mp4" type="video/mp4"></video>
+        </div>
+        <span class="ba-tag ba-tag--l" data-i18n="ba.before">Плоский лог</span>
+        <span class="ba-tag ba-tag--r" data-i18n="ba.after">Финальный грейд</span>
+        <div class="ba-handle" id="baHandle" aria-hidden="true"><span>‹ ›</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team team--second">
+    <div class="container">
 
       <article class="team-lead team-lead--compact reveal" id="shox">
         <div class="team-lead-photo">
@@ -126,12 +152,7 @@
   <!-- ================= BIG LINKS ================= -->
   <section class="big-links" id="links">
     <div class="container big-links-grid">
-      <a href="academy.html" class="big-link-card reveal magnetic">
-        <span class="big-link-title" data-i18n="links.academyTitle">Об академии</span>
-        <span class="big-link-desc" data-i18n="links.academyDesc">Курсы, программа обучения и формат</span>
-        <span class="big-link-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="collaboration.html" class="big-link-card big-link-card--alt reveal magnetic">
+      <a href="collaboration.html" class="big-link-card reveal magnetic">
         <span class="big-link-title" data-i18n="common.collab">Сотрудничество</span>
         <span class="big-link-desc" data-i18n="links.collabDesc">AI-продакшн для брендов: пакеты и цены</span>
         <span class="big-link-arrow" aria-hidden="true">→</span>
