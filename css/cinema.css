@@ -221,3 +221,8 @@ body.cinema{
 }
 @media (max-width: 560px){ .cinema .person .music-grid{ grid-template-columns:1fr; } }
 .cinema .person-work, .cinema .person-work.portfolio, .cinema .shox-portfolio{ margin:0; }
+
+/* collaboration page: the "AI content that sells" block is a normal section, not a full-screen hero */
+.cinema .pitch-hero{ min-height:0; align-items:flex-start; padding: 80px 0 40px; }
+.cinema .about{ padding-top: 0; }
+@media (max-width: 560px){ .cinema .pitch-hero{ padding: 56px 0 28px; } }
