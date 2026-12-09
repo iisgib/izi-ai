@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
-<link rel="stylesheet" href="css/cinema.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/cinema.css?v=11">
 <style>
   .pitch-header{ padding: 26px 0; }
   .pitch-header .header-inner{ padding: 0 28px; }
@@ -65,6 +65,18 @@
   .price-list{ margin-top:22px; margin-bottom:26px; flex-grow:1; }
   .price-list li{ position:relative; padding-left:20px; margin-bottom:10px; font-size:.88rem; color: var(--charcoal); }
   .price-list li::before{ content:''; position:absolute; left:0; top:7px; width:8px; height:8px; border-radius:50%; background: var(--fuchsia); }
+  .price-group{ margin-top:56px; font-size:1.25rem; letter-spacing:.08em; display:flex; align-items:center; gap:14px; }
+  .price-group::before{ content:''; width:26px; height:2px; background: var(--fuchsia); }
+  .price-group + .pricing-grid{ margin-top:22px; }
+  .price-card .price-amount{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .price-old{ font-family: var(--font-body); font-size:1rem; font-weight:500; color: var(--charcoal-2); text-decoration: line-through; }
+  .price-old:empty{ display:none; }
+  .price-amount .price-main{ font-family: var(--font-display); font-size:2.2rem; font-weight:600; color: var(--charcoal); line-height:1.1; }
+  .price-main-wrap{ }
+  .price-sum{ margin-top:4px; font-size:.78rem; color: var(--charcoal-2); letter-spacing:.02em; }
+  .price-text{ margin-top:18px; font-size:.95rem; line-height:1.55; color: var(--charcoal); }
+  .price-inc{ margin-top:14px; margin-bottom:24px; padding-top:14px; border-top:1px solid rgba(244,240,232,0.14); font-size:.82rem; line-height:1.5; color: var(--charcoal-2); flex-grow:1; }
+  .price-note{ margin-top:46px; max-width:820px; font-size:.82rem; line-height:1.65; color: var(--charcoal-2); }
 
   .closing{ padding: 90px 0; text-align:center; }
   .closing h2{ font-size: clamp(1.8rem,3.4vw,2.5rem); max-width:680px; margin:0 auto 18px; }
@@ -219,38 +231,106 @@
   </section>
 
   <!-- ================= PRICING ================= -->
-  <section class="pricing">
+  <section class="pricing" id="pricing">
     <div class="container">
-      <p class="section-kicker" data-i18n="collab.pricing.kicker">Пакеты</p>
+      <p class="section-kicker" data-i18n="collab.pricing.kicker">Пакеты и цены</p>
       <h2 class="section-title" data-i18n="collab.pricing.title">Выберите свой формат</h2>
-      <p class="section-sub" data-i18n="collab.pricing.sub">Три пакета для разных задач и масштабов. Каждый включает все необходимые форматы и правки.</p>
+      <p class="section-sub" data-i18n="collab.pricing.sub"></p>
 
+      <h3 class="price-group" data-i18n="collab.pricing.groups.biz"></h3>
       <div class="pricing-grid">
         <article class="price-card">
-          <p class="price-kicker" data-i18n="collab.pricing.starter.kicker">Для старта</p>
-          <p class="price-name">Starter</p>
-          <p class="price-amount">$600<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
-          <ul class="price-list" data-i18n-list="collab.pricing.starter.items"></ul>
-          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.starter" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.starter.cta">Обсудить Starter</a>
+          <p class="price-kicker" data-i18n="collab.pricing.start.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.start.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.start.old"></s><span class="price-main" data-i18n="collab.pricing.start.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.start.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.start.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.start.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.start" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
         </article>
-
         <article class="price-card price-card--featured">
-          <span class="price-badge" data-i18n="collab.pricing.popular">Популярный</span>
-          <p class="price-kicker" data-i18n="collab.pricing.pro.kicker">Полный контент-план</p>
-          <p class="price-name">Pro</p>
-          <p class="price-amount">$1,400<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
-          <ul class="price-list" data-i18n-list="collab.pricing.pro.items"></ul>
-          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.pro" target="_blank" rel="noopener" class="btn btn-primary magnetic" data-i18n="collab.pricing.pro.cta">Обсудить Pro</a>
+          <p class="price-kicker" data-i18n="collab.pricing.brand.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.brand.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.brand.old"></s><span class="price-main" data-i18n="collab.pricing.brand.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.brand.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.brand.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.brand.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.brand" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
         </article>
-
         <article class="price-card">
-          <p class="price-kicker" data-i18n="collab.pricing.partner.kicker">Для топ-брендов</p>
-          <p class="price-name">Brand Partner</p>
-          <p class="price-amount">$2,800<span data-i18n="collab.pricing.perMonth"> / в месяц</span></p>
-          <ul class="price-list" data-i18n-list="collab.pricing.partner.items"></ul>
-          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.partner" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.partner.cta">Обсудить Brand Partner</a>
+          <p class="price-kicker" data-i18n="collab.pricing.launch.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.launch.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.launch.old"></s><span class="price-main" data-i18n="collab.pricing.launch.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.launch.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.launch.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.launch.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.launch" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
         </article>
       </div>
+
+      <h3 class="price-group" data-i18n="collab.pricing.groups.uzum"></h3>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.reels.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.reels.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.reels.old"></s><span class="price-main" data-i18n="collab.pricing.reels.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.reels.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.reels.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.reels.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.reels" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.reels4.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.reels4.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.reels4.old"></s><span class="price-main" data-i18n="collab.pricing.reels4.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.reels4.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.reels4.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.reels4.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.reels4" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.reels8.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.reels8.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.reels8.old"></s><span class="price-main" data-i18n="collab.pricing.reels8.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.reels8.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.reels8.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.reels8.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.reels8" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+      </div>
+
+      <h3 class="price-group" data-i18n="collab.pricing.groups.art"></h3>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.snippet.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.snippet.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.snippet.old"></s><span class="price-main" data-i18n="collab.pricing.snippet.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.snippet.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.snippet.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.snippet.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.snippet" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.release.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.release.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.release.old"></s><span class="price-main" data-i18n="collab.pricing.release.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.release.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.release.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.release.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.release" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+        <article class="price-card">
+          <p class="price-kicker" data-i18n="collab.pricing.blogger.who"></p>
+          <p class="price-name" data-i18n="collab.pricing.blogger.name"></p>
+          <p class="price-amount"><s class="price-old" data-i18n="collab.pricing.blogger.old"></s><span class="price-main" data-i18n="collab.pricing.blogger.price"></span></p>
+          <p class="price-sum" data-i18n="collab.pricing.blogger.sum"></p>
+          <p class="price-text" data-i18n="collab.pricing.blogger.text"></p>
+          <p class="price-inc" data-i18n="collab.pricing.blogger.inc"></p>
+          <a href="https://wa.me/37129341655" data-wa-key="collab.wa.blogger" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+        </article>
+      </div>
+
+      <p class="price-note" data-i18n="collab.pricing.note"></p>
     </div>
   </section>
 
@@ -295,8 +375,8 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=9"></script>
-<script src="js/i18n-pages.js?v=9"></script>
+<script src="js/i18n.js?v=11"></script>
+<script src="js/i18n-pages.js?v=11"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   initLanguage();
