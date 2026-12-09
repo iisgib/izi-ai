@@ -226,3 +226,8 @@ body.cinema{
 .cinema .pitch-hero{ min-height:0; align-items:flex-start; padding: 80px 0 40px; }
 .cinema .about{ padding-top: 0; }
 @media (max-width: 560px){ .cinema .pitch-hero{ padding: 56px 0 28px; } }
+
+/* stats strip: dark panel instead of the inverted light one */
+.cinema .about-stats{ background: transparent; color:#f4f0e8; border:1px solid var(--line); border-left:0; border-right:0; border-radius:0; }
+.cinema .stat-num{ font-family: var(--font-display); font-weight:500; color: var(--fuchsia); letter-spacing:.02em; }
+.cinema .stat-label{ color: var(--charcoal-2); }
