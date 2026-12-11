@@ -200,7 +200,7 @@ body.cinema{
 .cinema .person .music-grid{ margin-top:24px; grid-template-columns: 1fr 1fr; gap:12px; }
 .person-card{ display:flex; flex-direction:column; border:1px solid var(--line); background:#0b0b0d; }
 .person-photo{ position:relative; aspect-ratio: 4 / 4.2; overflow:hidden; background: linear-gradient(135deg,#1b1b1e,#0e0e10); }
-.person--shox .person-photo{ aspect-ratio: 4 / 3; }
+.person--shox .person-photo img{ object-position: center 55%; }
 .person-photo img{
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: top center; z-index:1;
   filter: grayscale(100%) contrast(1.05); transition: filter .6s, transform .8s var(--ease);
@@ -215,7 +215,7 @@ body.cinema{
   .person-work, .person-card{ min-width:0; }
   .cinema .person .portfolio-grid{ overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
   .person-card{ order:-1; }
-  .person-photo, .person--shox .person-photo{ aspect-ratio: 4 / 3.4; }
+  .person-photo{ aspect-ratio: 4 / 3.4; }
   .cinema .person .portfolio-grid{ display:flex; margin: 24px -20px 0; padding: 0 20px 6px; }
   .cinema .person .portfolio-card{ flex:0 0 min(58vw, 240px); aspect-ratio: 4 / 5; }
 }
