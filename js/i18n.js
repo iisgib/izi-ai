@@ -1,4 +1,4 @@
-const WA_NUMBER = '37129341655';
+const TG_URL = 'https://t.me/izicreates';
 
 const I18N = {
   ru: {
@@ -142,8 +142,7 @@ function applyLanguage(lang){
   });
 
   document.querySelectorAll('[data-wa-key]').forEach(el => {
-    const text = i18nGet(lang, el.getAttribute('data-wa-key'));
-    el.setAttribute('href', `https://wa.me/${WA_NUMBER}` + (text ? `?text=${encodeURIComponent(text)}` : ''));
+    el.setAttribute('href', TG_URL);
   });
 
   const titleKey = document.body.getAttribute('data-title-key');
