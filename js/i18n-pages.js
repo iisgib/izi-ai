@@ -46,8 +46,8 @@
           reels4:{"name": "4 Reels", "who": "Продавцы Uzum", "text": "Видео для карточек Uzum: 4 ролика по одному ТЗ, $90 за ролик.", "inc": "4 ролика на карточки товаров по одному ТЗ · −10%", "price": "$360", "old": "$400", "sum": "≈ 4 357 000 сум"},
           reels8:{"name": "8 Reels", "who": "Продавцы Uzum", "text": "8 роликов по $80: витрина, которая продаёт каждый день.", "inc": "8 роликов на карточки товаров по одному ТЗ · −20%", "price": "$640", "old": "$800", "sum": "≈ 7 745 000 сум"},
           snippet:{"name": "Сниппет", "who": "Артисты", "text": "Ваш трек в ИИ-клипе с лип-синком, готовом для соцсетей.", "inc": "Сниппет трека с лип-синком", "price": "$200", "old": "", "sum": "≈ 2 420 000 сум"},
-          release:{"name": "Релиз", "who": "Артисты", "text": "Всё к релизу в одном пакете: сниппет, обложка и 2 тизера.", "inc": "Сниппет + обложка + 2 тизера", "price": "$300–350", "old": "", "sum": "≈ 3 631 000–4 236 000 сум"},
-          blogger:{"name": "Блогеру", "who": "Блогеры", "text": "ИИ-вставки, которые выделят ваше видео в ленте.", "inc": "ИИ-вставки в его видео", "price": "$100–150", "old": "", "sum": "≈ 1 210 000–1 815 000 сум"},
+          release:{"name": "Релиз", "who": "Артисты", "text": "Всё к релизу в одном пакете: 3 сниппета с лип-синком.", "inc": "3 сниппета", "price": "$350", "old": "", "sum": "≈ 4 236 000 сум"},
+          blogger:{"name": "Блогеру", "who": "Блогеры", "text": "Интеграция AI-кадров (VFX, локации, персонажи, копии трендов).", "inc": "AI-кадры в вашем видео", "price": "$100–150", "old": "", "sum": "≈ 1 210 000–1 815 000 сум"},
         },
         wa: {
           start:"Здравствуйте! Хочу заказать «Старт» ($100).",
@@ -57,7 +57,7 @@
           reels4:"Здравствуйте! Хочу заказать «4 Reels» ($360).",
           reels8:"Здравствуйте! Хочу заказать «8 Reels» ($640).",
           snippet:"Здравствуйте! Хочу заказать «Сниппет» ($200).",
-          release:"Здравствуйте! Хочу заказать «Релиз» ($300–350).",
+          release:"Здравствуйте! Хочу заказать «Релиз» ($350).",
           blogger:"Здравствуйте! Хочу заказать «Блогеру» ($100–150).",
           lead:"Здравствуйте! Хочу обсудить заказ."
         },
@@ -111,8 +111,8 @@
           reels4:{"name": "4 Reels", "who": "Uzum sotuvchilari", "text": "Uzum kartochkalari uchun video: bitta TZ bo‘yicha 4 ta rolik, har biri $90.", "inc": "Mahsulot kartochkalari uchun bitta TZ bo‘yicha 4 ta rolik · −10%", "price": "$360", "old": "$400", "sum": "≈ 4 357 000 so'm"},
           reels8:{"name": "8 Reels", "who": "Uzum sotuvchilari", "text": "Har biri $80 dan 8 ta rolik: har kuni sotadigan vitrina.", "inc": "Mahsulot kartochkalari uchun bitta TZ bo‘yicha 8 ta rolik · −20%", "price": "$640", "old": "$800", "sum": "≈ 7 745 000 so'm"},
           snippet:{"name": "Snippet", "who": "Artistlar", "text": "Trekingiz lip-sinkli AI-klipda, ijtimoiy tarmoqlar uchun tayyor.", "inc": "Trekning lip-sinkli snippeti", "price": "$200", "old": "", "sum": "≈ 2 420 000 so'm"},
-          release:{"name": "Reliz", "who": "Artistlar", "text": "Reliz uchun hammasi bitta paketda: snippet, muqova va 2 ta tizer.", "inc": "Snippet + muqova + 2 ta tizer", "price": "$300–350", "old": "", "sum": "≈ 3 631 000–4 236 000 so'm"},
-          blogger:{"name": "Blogerga", "who": "Blogerlar", "text": "Videongizni lentada ajratib turadigan AI-qo‘shimchalar.", "inc": "Uning videosiga AI-qo‘shimchalar", "price": "$100–150", "old": "", "sum": "≈ 1 210 000–1 815 000 so'm"},
+          release:{"name": "Reliz", "who": "Artistlar", "text": "Reliz uchun hammasi bitta paketda: lip-sinkli 3 ta snippet.", "inc": "3 ta snippet", "price": "$350", "old": "", "sum": "≈ 4 236 000 so'm"},
+          blogger:{"name": "Blogerga", "who": "Blogerlar", "text": "AI-kadrlar integratsiyasi (VFX, lokatsiyalar, personajlar, trend nusxalari).", "inc": "Videongizda AI-kadrlar", "price": "$100–150", "old": "", "sum": "≈ 1 210 000–1 815 000 so'm"},
         },
         wa: {
           start:"Assalomu alaykum! «Start» ($100) buyurtma bermoqchiman.",
@@ -122,7 +122,7 @@
           reels4:"Assalomu alaykum! «4 Reels» ($360) buyurtma bermoqchiman.",
           reels8:"Assalomu alaykum! «8 Reels» ($640) buyurtma bermoqchiman.",
           snippet:"Assalomu alaykum! «Snippet» ($200) buyurtma bermoqchiman.",
-          release:"Assalomu alaykum! «Reliz» ($300–350) buyurtma bermoqchiman.",
+          release:"Assalomu alaykum! «Reliz» ($350) buyurtma bermoqchiman.",
           blogger:"Assalomu alaykum! «Blogerga» ($100–150) buyurtma bermoqchiman.",
           lead:"Assalomu alaykum! Buyurtmani muhokama qilmoqchiman."
         },
@@ -176,8 +176,8 @@
           reels4:{"name": "4 Reels", "who": "Uzum sellers", "text": "Video for Uzum product cards: 4 videos from one brief, $90 each.", "inc": "4 videos for product cards from one brief · −10%", "price": "$360", "old": "$400", "sum": "≈ 4,357,000 UZS"},
           reels8:{"name": "8 Reels", "who": "Uzum sellers", "text": "8 videos at $80 each: a storefront that sells every day.", "inc": "8 videos for product cards from one brief · −20%", "price": "$640", "old": "$800", "sum": "≈ 7,745,000 UZS"},
           snippet:{"name": "Snippet", "who": "Artists", "text": "Your track as an AI clip with lip-sync, ready for social media.", "inc": "A track snippet with lip-sync", "price": "$200", "old": "", "sum": "≈ 2,420,000 UZS"},
-          release:{"name": "Release", "who": "Artists", "text": "Everything for the release in one package: snippet, cover and 2 teasers.", "inc": "Snippet + cover + 2 teasers", "price": "$300–350", "old": "", "sum": "≈ 3,631,000–4,236,000 UZS"},
-          blogger:{"name": "For bloggers", "who": "Bloggers", "text": "AI inserts that make your video stand out in the feed.", "inc": "AI inserts in their video", "price": "$100–150", "old": "", "sum": "≈ 1,210,000–1,815,000 UZS"},
+          release:{"name": "Release", "who": "Artists", "text": "Everything for the release in one package: 3 lip-sync snippets.", "inc": "3 snippets", "price": "$350", "old": "", "sum": "≈ 4,236,000 UZS"},
+          blogger:{"name": "For bloggers", "who": "Bloggers", "text": "AI shot integration (VFX, locations, characters, trend recreations).", "inc": "AI shots in your video", "price": "$100–150", "old": "", "sum": "≈ 1,210,000–1,815,000 UZS"},
         },
         wa: {
           start:"Hello! I would like to order “Start” ($100).",
@@ -187,7 +187,7 @@
           reels4:"Hello! I would like to order “4 Reels” ($360).",
           reels8:"Hello! I would like to order “8 Reels” ($640).",
           snippet:"Hello! I would like to order “Snippet” ($200).",
-          release:"Hello! I would like to order “Release” ($300–350).",
+          release:"Hello! I would like to order “Release” ($350).",
           blogger:"Hello! I would like to order “For bloggers” ($100–150).",
           lead:"Hello! I would like to discuss an order."
         },
