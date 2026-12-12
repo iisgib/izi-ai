@@ -61,7 +61,7 @@
           blogger:"Здравствуйте! Хочу заказать «Блогеру» ($100–150).",
           lead:"Здравствуйте! Хочу обсудить заказ."
         },
-        contact: { title:"Готовы создавать контент нового уровня?", text:"Оставьте заявку — мы подготовим демо-ролик специально для вашего бренда. Бесплатно, без обязательств." },
+        contact: { title:"Готовы создавать контент нового уровня?", text:"Оставьте заявку — и наш менеджер с вами свяжется." },
         footer: "Ташкент, Узбекистан — AI-продакшн для брендов."
       }
     },
@@ -126,7 +126,7 @@
           blogger:"Assalomu alaykum! «Blogerga» ($100–150) buyurtma bermoqchiman.",
           lead:"Assalomu alaykum! Buyurtmani muhokama qilmoqchiman."
         },
-        contact: { title:"Yangi darajadagi kontent yaratishga tayyormisiz?", text:"Ariza qoldiring — brendingiz uchun maxsus demo-rolik tayyorlaymiz. Bepul, majburiyatsiz." },
+        contact: { title:"Yangi darajadagi kontent yaratishga tayyormisiz?", text:"Ariza qoldiring — menejerimiz siz bilan bog'lanadi." },
         footer: "Toshkent, O'zbekiston — brendlar uchun AI-prodakshn."
       }
     },
@@ -191,7 +191,7 @@
           blogger:"Hello! I would like to order “For bloggers” ($100–150).",
           lead:"Hello! I would like to discuss an order."
         },
-        contact: { title:"Ready to create next-level content?", text:"Leave a request — we'll prepare a demo video specially for your brand. Free, no obligation." },
+        contact: { title:"Ready to create next-level content?", text:"Leave a request and our manager will get in touch with you." },
         footer: "Tashkent, Uzbekistan — AI production for brands."
       }
     }
