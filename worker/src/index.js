@@ -1,5 +1,7 @@
 const ALLOWED_ORIGINS = new Set([
   'https://iisgib.github.io',
+  'https://izicreates.uz',
+  'https://www.izicreates.uz',
   'https://iziai.academy',
   'https://www.iziai.academy',
 ]);
