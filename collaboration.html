@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="assets/izi-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=24">
 <link rel="stylesheet" href="css/cinema.css?v=24">
 <style>
@@ -112,6 +112,7 @@
 
   /* ---------- mobile pricing: audience tabs, 3 compact cards in a row, full-screen details ---------- */
   .price-tabs{ display:none; }
+  .price-more{ display:none; }
   .price-sheet{ position:fixed; inset:0; z-index:300; background:#0a0a0b; overflow-y:auto; padding:76px 22px 28px; animation: sheetIn .35s var(--ease); }
   .price-sheet-close{ position:fixed; top:14px; right:14px; z-index:2; width:44px; height:44px; border-radius:50%; border:1px solid rgba(244,240,232,.35); background:rgba(10,10,11,.8); color:#f4f0e8; font-size:1.6rem; line-height:1; cursor:pointer; }
   .price-sheet .price-card{ border:0; background:transparent; padding:0; min-height:calc(100dvh - 104px); box-shadow:none; transform:none; }
@@ -133,14 +134,15 @@
     .pricing .price-block.is-active{ display:block; animation: sheetIn .3s var(--ease); }
     .price-block .price-group{ display:none; }
     .price-block .pricing-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; margin-top:0; }
-    .pricing-grid .price-card{ padding:18px 10px 26px; cursor:pointer; }
+    .pricing-grid .price-card{ padding:16px 9px 12px; cursor:pointer; height:142px; justify-content:space-between; }
     .pricing-grid .price-card:hover{ transform:none; box-shadow:none; }
     .pricing-grid .price-kicker, .pricing-grid .price-sum, .pricing-grid .price-text, .pricing-grid .price-dur, .pricing-grid .price-inc, .pricing-grid .btn{ display:none; }
-    .pricing-grid .price-name{ margin-top:0; font-size:.8rem; line-height:1.25; min-height:2.5em; overflow-wrap:anywhere; }
-    .pricing-grid .price-card .price-amount{ margin-top:10px; gap:2px 6px; }
-    .pricing-grid .price-amount .price-main{ font-size:1.08rem; letter-spacing:-.01em; }
-    .pricing-grid .price-old{ font-size:.7rem; }
-    .pricing-grid .price-card::after{ content:'+'; position:absolute; right:9px; bottom:5px; font-size:1.15rem; color: var(--acc); }
+    .pricing-grid .price-name{ margin-top:0; font-size:.8rem; line-height:1.25; min-height:2.5em; hyphens:auto; }
+    .pricing-grid .price-card .price-amount{ margin-top:auto; display:block; white-space:nowrap; }
+    .pricing-grid .price-amount .price-main{ display:block; font-size:clamp(.8rem, 4.2vw, 1.05rem); letter-spacing:-.03em; white-space:nowrap; }
+    .pricing-grid .price-old{ display:block; font-size:.66rem; line-height:1.1; }
+    .pricing-grid .price-more{ display:flex; align-items:center; justify-content:center; gap:4px; margin-top:10px; padding:8px 2px; border:1px solid var(--acc); color: var(--acc); font-size:.58rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+    .pricing-grid .price-card:active .price-more{ background: var(--acc-bg); color:#0a0a0b; }
   }
 </style>
 </head>
@@ -185,6 +187,7 @@
           <p class="price-dur" data-i18n="collab.pricing.start.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.start.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.start" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card price-card--featured">
           <p class="price-kicker" data-i18n="collab.pricing.brand.who"></p>
@@ -195,6 +198,7 @@
           <p class="price-dur" data-i18n="collab.pricing.brand.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.brand.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.brand" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card">
           <p class="price-kicker" data-i18n="collab.pricing.launch.who"></p>
@@ -205,6 +209,7 @@
           <p class="price-dur" data-i18n="collab.pricing.launch.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.launch.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.launch" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
       </div>
       </div>
@@ -221,6 +226,7 @@
           <p class="price-dur" data-i18n="collab.pricing.reels.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.reels.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.reels" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card">
           <p class="price-kicker" data-i18n="collab.pricing.reels4.who"></p>
@@ -231,6 +237,7 @@
           <p class="price-dur" data-i18n="collab.pricing.reels4.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.reels4.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.reels4" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card">
           <p class="price-kicker" data-i18n="collab.pricing.reels8.who"></p>
@@ -241,6 +248,7 @@
           <p class="price-dur" data-i18n="collab.pricing.reels8.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.reels8.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.reels8" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
       </div>
       </div>
@@ -257,6 +265,7 @@
           <p class="price-dur" data-i18n="collab.pricing.snippet.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.snippet.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.snippet" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card">
           <p class="price-kicker" data-i18n="collab.pricing.release.who"></p>
@@ -267,6 +276,7 @@
           <p class="price-dur" data-i18n="collab.pricing.release.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.release.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.release" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
         <article class="price-card">
           <p class="price-kicker" data-i18n="collab.pricing.blogger.who"></p>
@@ -277,6 +287,7 @@
           <p class="price-dur" data-i18n="collab.pricing.blogger.dur"></p>
           <p class="price-inc" data-i18n="collab.pricing.blogger.inc"></p>
           <a href="https://t.me/izicreates" data-wa-key="collab.wa.blogger" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-i18n="collab.pricing.cta"></a>
+          <span class="price-more" data-i18n="collab.pricing.more"></span>
         </article>
       </div>
       </div>
@@ -395,7 +406,7 @@
 </footer>
 
 <script src="js/i18n.js?v=24"></script>
-<script src="js/i18n-pages.js?v=26"></script>
+<script src="js/i18n-pages.js?v=27"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   initLanguage();
@@ -436,6 +447,7 @@
   function accent(el, from){ var cs = getComputedStyle(from); el.style.setProperty('--acc', cs.getPropertyValue('--acc')); el.style.setProperty('--acc-bg', cs.getPropertyValue('--acc-bg')); }
   function select(i){
     blocks.forEach(function(b, j){ b.classList.toggle('is-active', i === j); });
+    if (typeof fit === 'function') fit();
     [].forEach.call(tabs.children, function(t, j){ t.classList.toggle('is-active', i === j); t.setAttribute('aria-selected', i === j); });
   }
   blocks.forEach(function(b, i){
@@ -446,7 +458,16 @@
     tabs.appendChild(t);
   });
   function labels(){ blocks.forEach(function(b, i){ tabs.children[i].textContent = b.querySelector('.price-group').textContent; }); }
-  labels(); select(0);
+  function fit(){
+    pricing.querySelectorAll('.pricing-grid .price-main').forEach(function(m){
+      m.style.fontSize = '';
+      if (!mq.matches || !m.offsetWidth) return;
+      var fs = parseFloat(getComputedStyle(m).fontSize);
+      while (m.scrollWidth > m.clientWidth && fs > 10){ fs -= .5; m.style.fontSize = fs + 'px'; }
+    });
+  }
+  labels(); select(0); fit();
+  window.addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.addEventListener('izi:lang', labels);
 
   var sheet = null;
