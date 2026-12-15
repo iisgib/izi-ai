@@ -6,19 +6,21 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- Portfolio viewer (opens when an industry card is clicked) ---------- */
+  /* ---------- Portfolio viewer: thumbnails on the left, vertical reels feed on the right ---------- */
   const modal = document.getElementById('pfModal');
-  const player = document.getElementById('pfPlayer');
+  const feed = document.getElementById('pfFeed');
   const thumbsEl = document.getElementById('pfThumbs');
   const titleEl = document.getElementById('pfTitle');
   const counterEl = document.getElementById('pfCounter');
   const closeBtn = document.getElementById('pfClose');
-  const ytFrame = document.getElementById('pfYouTube');
+  const muteBtn = document.getElementById('pfMute');
   const cards = document.querySelectorAll('.portfolio-card');
   const gallery = window.PORTFOLIO || {};
   let activeCard = null;
   let activeList = [];
-  let activeIndex = 0;
+  let activeIndex = -1;
+  let muted = false;
+  let feedIO = null;
 
   cards.forEach(card => {
     const count = (gallery[card.dataset.industry] || []).length;
@@ -29,70 +31,123 @@ document.addEventListener('DOMContentLoaded', () => {
     card.appendChild(badge);
   });
 
-  function stopYouTube() {
-    ytFrame.hidden = true;
-    ytFrame.removeAttribute('src');
+  const slides = () => [...feed.querySelectorAll('.pf-slide')];
+  const updateMute = () => { muteBtn.classList.toggle('is-muted', muted); muteBtn.hidden = !!(activeList[activeIndex] || {}).yt; };
+
+  function stopSlide(slide) {
+    if (!slide) return;
+    const v = slide.querySelector('video');
+    if (v) v.pause();
+    const f = slide.querySelector('iframe');
+    if (f) f.remove();
   }
 
-  function playClip(index) {
-    const item = activeList[index];
-    if (!item) return;
-    activeIndex = index;
-    const label = activeList.length > 1 ? `${index + 1} / ${activeList.length}` : '';
-    counterEl.textContent = item.title ? (label ? `${item.title} · ${label}` : item.title) : label;
+  function startSlide(slide) {
+    const item = activeList[Number(slide.dataset.i)];
     if (item.yt) {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      player.hidden = true;
-      ytFrame.hidden = false;
-      ytFrame.src = `https://www.youtube-nocookie.com/embed/${item.yt}?autoplay=1&rel=0&modestbranding=1`;
-    } else {
-      stopYouTube();
-      player.hidden = false;
-      player.poster = item.poster;
-      player.src = item.src;
-      const p = player.play();
-      if (p) p.catch(() => {});
+      if (!slide.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.title = 'YouTube';
+        f.src = `https://www.youtube-nocookie.com/embed/${item.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        slide.appendChild(f);
+      }
+      return;
     }
+    const v = slide.querySelector('video');
+    if (!v.src) v.src = item.src;
+    v.muted = muted;
+    const p = v.play();
+    if (p) p.catch(() => { v.muted = muted = true; updateMute(); v.play().catch(() => {}); });
+  }
+
+  function setActive(index) {
+    if (index === activeIndex) return;
+    const all = slides();
+    stopSlide(all[activeIndex]);
+    activeIndex = index;
+    startSlide(all[index]);
+    // warm up the next clip
+    const next = all[index + 1];
+    if (next) { const nv = next.querySelector('video'); if (nv && !nv.src) { nv.preload = 'auto'; nv.src = activeList[index + 1].src; } }
+    counterEl.textContent = activeList.length > 1 ? `${index + 1} / ${activeList.length}` : '';
     thumbsEl.querySelectorAll('.pf-thumb').forEach((t, i) => {
       t.classList.toggle('active', i === index);
       t.setAttribute('aria-current', i === index ? 'true' : 'false');
+      if (i === index) {
+        const vertical = getComputedStyle(thumbsEl).flexDirection === 'column';
+        if (vertical) thumbsEl.scrollTo({ top: t.offsetTop - thumbsEl.clientHeight / 2 + t.offsetHeight / 2, behavior: 'smooth' });
+        else thumbsEl.scrollTo({ left: t.offsetLeft - thumbsEl.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' });
+      }
     });
+    updateMute();
+  }
+
+  function goTo(index, smooth = true) {
+    const s = slides()[index];
+    if (s) feed.scrollTo({ top: s.offsetTop, behavior: smooth ? 'smooth' : 'auto' });
   }
 
   function openViewer(card, start = 0) {
     activeList = gallery[card.dataset.industry] || [];
     if (!activeList.length) return;
     activeCard = card;
+    activeIndex = -1;
     titleEl.textContent = card.dataset.viewerTitle || card.querySelector('figcaption').textContent;
     thumbsEl.innerHTML = '';
+    feed.innerHTML = '';
     thumbsEl.hidden = activeList.length < 2;
     activeList.forEach((item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pf-thumb';
       b.innerHTML = `<img src="${item.poster}" alt="" loading="lazy">`;
-      b.addEventListener('click', () => playClip(i));
+      b.addEventListener('click', () => goTo(i));
       thumbsEl.appendChild(b);
+
+      const slide = document.createElement('div');
+      slide.className = 'pf-slide' + (item.yt ? ' pf-slide--yt' : '');
+      slide.dataset.i = i;
+      if (item.yt) slide.innerHTML = `<img src="${item.poster}" alt="">`;
+      else {
+        const v = document.createElement('video');
+        v.playsInline = true; v.preload = 'none'; v.poster = item.poster;
+        v.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+        v.addEventListener('ended', () => goTo(i < activeList.length - 1 ? i + 1 : 0));
+        slide.appendChild(v);
+      }
+      feed.appendChild(slide);
     });
     modal.hidden = false;
     document.body.classList.add('pf-open');
-    playClip(start);
+    feedIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(Number(e.target.dataset.i)); });
+    }, { root: feed, threshold: 0.6 });
+    slides().forEach(s => feedIO.observe(s));
+    goTo(start, false);
+    setActive(start);
     closeBtn.focus();
   }
 
   function closeViewer() {
     if (modal.hidden) return;
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
-    stopYouTube();
+    if (feedIO) feedIO.disconnect();
+    slides().forEach(s => { const v = s.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } });
+    feed.innerHTML = '';
     modal.hidden = true;
     document.body.classList.remove('pf-open');
     if (activeCard) activeCard.focus({ preventScroll: true });
     activeCard = null;
+    activeIndex = -1;
   }
+
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    const v = slides()[activeIndex] && slides()[activeIndex].querySelector('video');
+    if (v) v.muted = muted;
+    updateMute();
+  });
 
   cards.forEach(card => {
     card.addEventListener('click', () => openViewer(card));
@@ -109,14 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   modal.querySelectorAll('[data-pf-close]').forEach(el => el.addEventListener('click', closeViewer));
-  player.addEventListener('ended', () => {
-    if (activeIndex < activeList.length - 1) playClip(activeIndex + 1);
-  });
   document.addEventListener('keydown', e => {
     if (modal.hidden) return;
     if (e.key === 'Escape') { closeViewer(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); goTo(Math.min(activeIndex + 1, activeList.length - 1)); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.max(activeIndex - 1, 0)); }
     if (e.key === 'Tab') {
-      const focusable = [...modal.querySelectorAll('button, video[controls]')].filter(el => el.offsetParent !== null);
+      const focusable = [...modal.querySelectorAll('button')].filter(el => el.offsetParent !== null);
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -124,10 +178,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ---------- Industry carousel: auto-advance + arrows ---------- */
+  const carousel = document.getElementById('pfCarousel');
+  if (carousel) {
+    let pauseUntil = 0, inView = false;
+    const step = () => {
+      const card = carousel.querySelector('.portfolio-card');
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(carousel).columnGap || 12) : 300;
+    };
+    const move = dir => {
+      const max = carousel.scrollWidth - carousel.clientWidth - 4;
+      if (dir > 0 && carousel.scrollLeft >= max) carousel.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (dir < 0 && carousel.scrollLeft <= 4) carousel.scrollTo({ left: carousel.scrollWidth, behavior: 'smooth' });
+      else carousel.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    };
+    const hold = ms => { pauseUntil = Date.now() + ms; };
+    document.querySelectorAll('.pf-arrow').forEach(b => b.addEventListener('click', () => { hold(8000); move(Number(b.dataset.dir)); }));
+    ['pointerdown', 'wheel', 'touchstart'].forEach(ev => carousel.addEventListener(ev, () => hold(8000), { passive: true }));
+    carousel.addEventListener('mouseenter', () => hold(60000));
+    carousel.addEventListener('mouseleave', () => hold(1500));
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: 0.3 }).observe(carousel);
+    if (!reduceMotion) setInterval(() => {
+      if (inView && modal.hidden && !document.hidden && Date.now() > pauseUntil) move(1);
+    }, 3200);
+  }
+
   /* ---------- Language ---------- */
   document.addEventListener('izi:lang', e => {
     const lang = e.detail;
     closeBtn.setAttribute('aria-label', i18nGet(lang, 'portfolio.close'));
+    muteBtn.setAttribute('aria-label', i18nGet(lang, 'portfolio.sound'));
     cards.forEach(card => {
       card.setAttribute('aria-label', `${i18nGet(lang, 'portfolio.open')}: ${card.querySelector('figcaption').textContent}`);
     });

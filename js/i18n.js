@@ -15,7 +15,7 @@ const I18N = {
       title2:"Снято <em class=\"accent\">взглядом режиссёра</em>.",
       sub:"Мы создаём рекламные видео для брендов, соединяя режиссёрское видение и AI-инструменты — опыт международных съёмок и локальный рынок Узбекистана в одном проекте.",
       scroll:"Листайте вниз",
-      cta1:"Связаться", cta2:"Смотреть работы"
+      cta1:"Связаться", cta2:"Смотреть работы", cta3:"Услуги"
     },
     team: {
       kicker:"Команда",
@@ -27,7 +27,7 @@ const I18N = {
       kicker:"Портфолио",
       title:"Работы по индустриям",
       open:"Смотреть работы",
-      close:"Закрыть",
+      close:"Закрыть", prev:"Назад", next:"Вперёд", sound:"Звук",
       horeca:"HoReCa", jewellery:"Ювелирные изделия", cars:"Авто", construction:"Строительство", fashion:"Мода",
       series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг"
     },
@@ -52,7 +52,7 @@ const I18N = {
       title2:"<em class=\"accent\">Rejissyor nigohi</em> bilan suratga olingan.",
       sub:"Biz rejissyor ko'rinishi va AI vositalarini birlashtirib, brendlar uchun reklama videolarini yaratamiz — xalqaro suratga olish tajribasi va O'zbekiston mahalliy bozori bitta loyihada.",
       scroll:"Pastga aylantiring",
-      cta1:"Bog’lanish", cta2:"Ishlarni ko’rish"
+      cta1:"Bog’lanish", cta2:"Ishlarni ko’rish", cta3:"Xizmatlar"
     },
     team: {
       kicker:"Jamoa",
@@ -64,7 +64,7 @@ const I18N = {
       kicker:"Portfolio",
       title:"Sohalar bo'yicha ishlar",
       open:"Ishlarni ko'rish",
-      close:"Yopish",
+      close:"Yopish", prev:"Orqaga", next:"Oldinga", sound:"Ovoz",
       horeca:"HoReCa", jewellery:"Zargarlik buyumlari", cars:"Avtomobillar", construction:"Qurilish", fashion:"Moda",
       series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending"
     },
@@ -89,7 +89,7 @@ const I18N = {
       title2:"Shot through a <em class=\"accent\">director's eye</em>.",
       sub:"We create advertising videos for brands, combining a director's vision with AI tools — international shoot experience and the local Uzbekistan market in one project.",
       scroll:"Scroll down",
-      cta1:"Contact us", cta2:"View work"
+      cta1:"Contact us", cta2:"View work", cta3:"Services"
     },
     team: {
       kicker:"Team",
@@ -101,7 +101,7 @@ const I18N = {
       kicker:"Portfolio",
       title:"Work by industry",
       open:"View work",
-      close:"Close",
+      close:"Close", prev:"Previous", next:"Next", sound:"Sound",
       horeca:"HoReCa", jewellery:"Jewellery", cars:"Cars", construction:"Construction", fashion:"Fashion",
       series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding"
     },

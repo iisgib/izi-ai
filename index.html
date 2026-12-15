@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=23">
-<link rel="stylesheet" href="css/cinema.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/cinema.css?v=24">
 <script>
 /* intro plays on a fresh open / reload of the home page */
 (function(){
@@ -70,7 +70,10 @@
       </h1>
       <p class="hero-sub reveal" data-i18n="hero.sub">Мы создаём рекламные видео для брендов, соединяя режиссёрское видение и AI-инструменты — опыт международных съёмок и локальный рынок Узбекистана в одном проекте.</p>
       <div class="hero-cta reveal">
-        <a href="https://t.me/izicreates" target="_blank" rel="noopener" class="btn btn-primary btn-large magnetic" data-i18n="hero.cta1">Связаться</a>
+        <div class="hero-btns">
+          <a href="https://t.me/izicreates" target="_blank" rel="noopener" class="btn btn-primary btn-large magnetic" data-i18n="hero.cta1">Связаться</a>
+          <a href="collaboration.html#pricing" class="btn btn-primary btn-large magnetic" data-i18n="hero.cta3">Услуги</a>
+        </div>
         <a href="#portfolio" class="hero-link" data-i18n="hero.cta2">Смотреть работы</a>
       </div>
     </div>
@@ -89,8 +92,14 @@
       <div class="person reveal" id="iskandar">
         <div class="person-work portfolio" id="portfolio">
           <p class="section-kicker" data-i18n="portfolio.kicker">Портфолио</p>
-          <h3 class="portfolio-title" data-i18n="portfolio.title">Работы по индустриям</h3>
-          <div class="portfolio-grid">
+          <div class="pf-row">
+            <h3 class="portfolio-title" data-i18n="portfolio.title">Работы по индустриям</h3>
+            <div class="pf-arrows">
+              <button type="button" class="pf-arrow" data-dir="-1" aria-label="Назад" data-i18n-aria="portfolio.prev">&#8592;</button>
+              <button type="button" class="pf-arrow" data-dir="1" aria-label="Вперёд" data-i18n-aria="portfolio.next">&#8594;</button>
+            </div>
+          </div>
+          <div class="portfolio-grid" id="pfCarousel">
           <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="horeca"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/horeca.jpg"><source src="assets/portfolio/horeca.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.horeca">HoReCa</figcaption></figure>
           <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="jewellery"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/jewellery.jpg"><source src="assets/portfolio/jewellery.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.jewellery">Ювелирные изделия</figcaption></figure>
           <figure class="portfolio-card reveal" role="button" tabindex="0" data-industry="cars"><video data-autoplay muted loop playsinline preload="none" poster="assets/portfolio/cars.jpg"><source src="assets/portfolio/cars.mp4" type="video/mp4"></video><figcaption data-i18n="portfolio.cars">Авто</figcaption></figure>
@@ -214,14 +223,19 @@
       <span class="pf-counter" id="pfCounter"></span>
       <button type="button" class="pf-close" id="pfClose" data-pf-close aria-label="Закрыть">×</button>
     </div>
-    <div class="pf-stage"><video id="pfPlayer" controls playsinline></video><iframe id="pfYouTube" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe></div>
-    <div class="pf-thumbs" id="pfThumbs"></div>
+    <div class="pf-body">
+      <div class="pf-thumbs" id="pfThumbs"></div>
+      <div class="pf-feedwrap">
+        <div class="pf-feed" id="pfFeed"></div>
+        <button type="button" class="pf-mute" id="pfMute" aria-label="Звук"></button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script src="js/intro.js?v=21"></script>
-<script src="js/i18n.js?v=23"></script>
+<script src="js/i18n.js?v=24"></script>
 <script src="js/portfolio-data.js?v=21"></script>
-<script src="js/main.js?v=21"></script>
+<script src="js/main.js?v=24"></script>
 </body>
 </html>
