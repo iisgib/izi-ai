@@ -581,3 +581,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(sync);
   sync();
 })();
+
+/* hero background video: keep it playing; if the phone blocks autoplay, retry on the first touch/scroll */
+(function(){
+  var v = document.getElementById('heroBg');
+  if (!v) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+  function kick(){ if (v.paused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+  kick();
+  v.addEventListener('canplay', kick);
+  v.addEventListener('pause', function(){ if (!document.hidden) setTimeout(kick, 300); });
+  v.addEventListener('stalled', function(){ setTimeout(kick, 500); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) kick(); });
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function(ev){
+    window.addEventListener(ev, kick, { passive: true });
+  });
+})();

@@ -363,3 +363,9 @@ body.cinema{
   .pf-body{ grid-template-columns: 58px minmax(0,1fr); gap:8px; }
   .cinema .pf-title{ font-size:.95rem; }
 }
+
+/* hero background video: never show the native play button (iOS low-power mode etc.) */
+.hero-bg{ pointer-events:none; }
+.hero-bg::-webkit-media-controls, .hero-bg::-webkit-media-controls-panel,
+.hero-bg::-webkit-media-controls-start-playback-button,
+.hero-bg::-webkit-media-controls-overlay-play-button{ display:none !important; -webkit-appearance:none; opacity:0; }
