@@ -168,6 +168,18 @@ window.PORTFOLIO = {
   ],
   "series": [
     {
+      "src": "assets/portfolio/series/3.mp4",
+      "poster": "assets/portfolio/series/3.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/series/4.mp4",
+      "poster": "assets/portfolio/series/4.jpg",
+      "w": 960,
+      "h": 406
+    },
+    {
       "yt": "vDC28D-38_M",
       "title": "The Keeper",
       "poster": "assets/portfolio/series/yt-keeper.jpg",
@@ -195,6 +207,12 @@ window.PORTFOLIO = {
     }
   ],
   "music-video": [
+    {
+      "src": "assets/portfolio/music-video/7.mp4",
+      "poster": "assets/portfolio/music-video/7.jpg",
+      "w": 960,
+      "h": 540
+    },
     {
       "src": "assets/portfolio/music-video/1.mp4",
       "poster": "assets/portfolio/music-video/1.jpg",
@@ -268,6 +286,20 @@ window.PORTFOLIO = {
       "poster": "assets/portfolio/branding/1.jpg",
       "w": 960,
       "h": 540
+    }
+  ],
+  "cartoons": [
+    {
+      "src": "assets/portfolio/cartoons/2.mp4",
+      "poster": "assets/portfolio/cartoons/2.jpg",
+      "w": 960,
+      "h": 540
+    },
+    {
+      "src": "assets/portfolio/cartoons/1.mp4",
+      "poster": "assets/portfolio/cartoons/1.jpg",
+      "w": 960,
+      "h": 720
     }
   ],
   "shox": [

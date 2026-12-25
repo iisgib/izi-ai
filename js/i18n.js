@@ -29,7 +29,7 @@ const I18N = {
       open:"Смотреть работы",
       close:"Закрыть", prev:"Назад", next:"Вперёд", sound:"Звук",
       horeca:"HoReCa", jewellery:"Ювелирные изделия", cars:"Авто", construction:"Строительство", fashion:"Мода",
-      series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг"
+      series:"Сериалы", music:"Музыкальные клипы", parfum:"Парфюмерия", skincare:"Уход за кожей", technology:"Технологии", branding:"Брендинг", cartoons:"Мультфильмы"
     },
     ba: { kicker:"Режиссёрский взгляд", title:"Тот же кадр. Другой взгляд.", sub:"Потяните ползунок: слева превиз из Blender, справа финальный кадр после света, цвета и AI-обработки.", before:"Превиз в Blender", after:"Финальный кадр", aria:"Сравнение до и после" },
     nav: { about:"О нас", services:"Услуги", home:"Главная" },
@@ -66,7 +66,7 @@ const I18N = {
       open:"Ishlarni ko'rish",
       close:"Yopish", prev:"Orqaga", next:"Oldinga", sound:"Ovoz",
       horeca:"HoReCa", jewellery:"Zargarlik buyumlari", cars:"Avtomobillar", construction:"Qurilish", fashion:"Moda",
-      series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending"
+      series:"Seriallar", music:"Musiqiy klip", parfum:"Parfyumeriya", skincare:"Teri parvarishi", technology:"Texnologiya", branding:"Brending", cartoons:"Multfilmlar"
     },
     ba: { kicker:"Rejissyor nigohi", title:"Bir xil kadr. Boshqa nigoh.", sub:"Slayderni suring: chapda Blender previz, o’ngda yorug’lik, rang va AI-ishlovdan keyingi yakuniy kadr.", before:"Blender previz", after:"Yakuniy kadr", aria:"Oldin va keyin taqqoslash" },
     nav: { about:"Biz haqimizda", services:"Xizmatlar", home:"Bosh sahifa" },
@@ -103,7 +103,7 @@ const I18N = {
       open:"View work",
       close:"Close", prev:"Previous", next:"Next", sound:"Sound",
       horeca:"HoReCa", jewellery:"Jewellery", cars:"Cars", construction:"Construction", fashion:"Fashion",
-      series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding"
+      series:"Series", music:"Music Video", parfum:"Perfume", skincare:"Skincare", technology:"Technology", branding:"Branding", cartoons:"Cartoons"
     },
     ba: { kicker:"Director’s eye", title:"Same frame. Different eye.", sub:"Drag the slider: the Blender previz on the left, the final frame after light, colour and AI on the right.", before:"Blender previz", after:"Final frame", aria:"Before and after comparison" },
     nav: { about:"About", services:"Services", home:"Home" },

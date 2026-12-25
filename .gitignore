@@ -2,6 +2,9 @@
 .claude/
 # Full-size portfolio source videos (only compressed previews in assets/portfolio/ are published)
 assets/Cars/
+# (first letter of the local folder is Cyrillic, so match both)
+assets/?artoons/
+assets/*artoons/
 assets/Construction/
 assets/Fashion/
 assets/Horeca/
@@ -19,3 +22,4 @@ assets/octa-logo.png
 assets/image11.png
 assets/imagelogo.png
 assets/Branding/
+!assets/portfolio/cartoons/
