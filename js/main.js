@@ -181,12 +181,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Industry carousel: auto-advance + arrows ---------- */
   const carousel = document.getElementById('pfCarousel');
   if (carousel) {
-    let pauseUntil = 0, inView = false;
+    let pauseUntil = 0, inView = false, glide = 0;
     const step = () => {
       const card = carousel.querySelector('.portfolio-card');
       return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(carousel).columnGap || 12) : 300;
     };
     const move = dir => {
+      if (flow.matches && !reduceMotion) { glide += dir * step(); return; } // the drift loop below plays it
       const max = carousel.scrollWidth - carousel.clientWidth - 4;
       if (dir > 0 && carousel.scrollLeft >= max) carousel.scrollTo({ left: 0, behavior: 'smooth' });
       else if (dir < 0 && carousel.scrollLeft <= 4) carousel.scrollTo({ left: carousel.scrollWidth, behavior: 'smooth' });
@@ -195,12 +196,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const hold = ms => { pauseUntil = Date.now() + ms; };
     document.querySelectorAll('.pf-arrow').forEach(b => b.addEventListener('click', () => { hold(8000); move(Number(b.dataset.dir)); }));
     ['pointerdown', 'wheel', 'touchstart'].forEach(ev => carousel.addEventListener(ev, () => hold(8000), { passive: true }));
-    carousel.addEventListener('mouseenter', () => hold(60000));
-    carousel.addEventListener('mouseleave', () => hold(1500));
+    if (!isTouch) {
+      carousel.addEventListener('mouseenter', () => hold(60000));
+      carousel.addEventListener('mouseleave', () => hold(1500));
+    }
     new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: 0.3 }).observe(carousel);
-    if (!reduceMotion) setInterval(() => {
-      if (inView && modal.hidden && !document.hidden && Date.now() > pauseUntil) move(1);
-    }, 3200);
+    /* phones and tablets: the row drifts left without stopping; a card that leaves on the left goes to the end of the row */
+    const flow = window.matchMedia('(max-width: 960px)');
+    if (!reduceMotion) {
+      const SPEED = 38; // px per second
+      let touching = false, pos = 0, last = 0, wasRunning = false;
+      carousel.addEventListener('touchstart', () => { touching = true; glide = 0; }, { passive: true });
+      const release = () => { touching = false; hold(2500); };
+      ['touchend', 'touchcancel'].forEach(ev => window.addEventListener(ev, () => { if (touching) release(); }, { passive: true }));
+      // do not fight the swipe inertia: wait until the row has stopped
+      carousel.addEventListener('scroll', () => { if (flow.matches && !wasRunning && !touching) pauseUntil = Math.max(pauseUntil, Date.now() + 900); }, { passive: true });
+      const tick = now => {
+        const dt = Math.min(now - last, 100) / 1000;
+        last = now;
+        const drift = flow.matches && inView && !touching && modal.hidden && !document.hidden && Date.now() > pauseUntil;
+        const run = drift || (flow.matches && !touching && glide !== 0);
+        if (run) {
+          const w = step();
+          if (!wasRunning) {
+            cards.forEach(c => c.classList.add('in-view'));
+            pos = carousel.scrollLeft;
+          }
+          if (glide) { // arrows: ease out by one card
+            const d = Math.abs(glide) < 1 ? glide : glide * Math.min(1, dt * 7);
+            pos += d; glide -= d;
+          } else pos += SPEED * dt;
+          // endless row: always keep cards on the left, so one can swipe back
+          while (pos < w) { carousel.prepend(carousel.lastElementChild); pos += w; }
+          while (pos >= w * 3) { carousel.append(carousel.firstElementChild); pos -= w; }
+          carousel.scrollLeft = pos;
+        }
+        wasRunning = run;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      setInterval(() => {
+        if (!flow.matches && inView && modal.hidden && !document.hidden && Date.now() > pauseUntil) move(1);
+      }, 3200);
+    }
   }
 
   /* ---------- Language ---------- */
