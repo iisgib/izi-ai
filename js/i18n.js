@@ -1,4 +1,4 @@
-const TG_URL = 'https://t.me/izicreates';
+const TG_URL = 'https://t.me/izicreatesbot'; // «Заказать»; «Связаться» ведёт на t.me/izicreates
 
 const I18N = {
   ru: {
